@@ -5,5 +5,5 @@ pages_build_output_dir = ".vercel/output/static"
 
 [[kv_namespaces]]
 binding = "ARTICLES_KV"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
-preview_id = "REPLACE_WITH_YOUR_KV_PREVIEW_NAMESPACE_ID"
+id = "af6b23f40714456b897e78653018d290"
+preview_id = "af6b23f40714456b897e78653018d290"
