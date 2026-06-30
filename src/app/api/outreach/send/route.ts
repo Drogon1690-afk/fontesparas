@@ -1,3 +1,4 @@
+export const runtime = 'edge';
 import { NextResponse } from 'next/server';
 import { sendBulk, type BulkSendRequest } from '@/lib/outreach/mailer';
 import type { EmailAccount, Lead } from '@/lib/outreach/types';
