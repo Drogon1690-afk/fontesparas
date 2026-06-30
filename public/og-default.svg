@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#faf8f5"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#e94560"/>
+  <text x="80" y="280" font-family="Georgia, serif" font-size="72" font-weight="600" fill="#1a1a2e">Meridian</text>
+  <text x="80" y="340" font-family="system-ui, sans-serif" font-size="28" fill="#3d3d56">Ideas at the edge of craft and code</text>
+  <line x1="80" y1="400" x2="400" y2="400" stroke="#d4cfc6" stroke-width="2"/>
+  <text x="80" y="450" font-family="system-ui, sans-serif" font-size="20" fill="#6b6b80">meridian.blog</text>
+</svg>

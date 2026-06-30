@@ -1,0 +1,110 @@
+{
+  "nav": {
+    "home": "Home",
+    "fontGenerator": "Font Generator",
+    "bioInstagram": "Bio IG",
+    "captions": "Captions",
+    "names": "Names"
+  },
+  "hero": {
+    "badge": "🔥 Over 200 font styles available",
+    "title1": "Instagram",
+    "title2": "Font Generator",
+    "subtitle": "Transform any text into +200 beautiful fonts to copy and paste. Cursive, gothic, aesthetic fonts and much more — free, no sign-up needed!",
+    "ctaFonts": "✍️ Generate Fonts Now",
+    "ctaBio": "🤖 AI Bio Generator",
+    "examplesLabel": "Font style examples:"
+  },
+  "stats": {
+    "styles": "Font styles",
+    "copies": "Copies made",
+    "free": "Free",
+    "noSignup": "Sign-ups needed"
+  },
+  "tools": {
+    "title": "Our Tools",
+    "subtitle": "Everything you need to stand out on Instagram",
+    "access": "Access →"
+  },
+  "howItWorks": {
+    "title": "How to Use Instagram Fonts?",
+    "step1Title": "Type your text",
+    "step1Desc": "Enter the name, phrase or bio you want to transform into different fonts",
+    "step2Title": "Choose a style",
+    "step2Desc": "+200 beautiful font styles appear instantly",
+    "step3Title": "Copy & paste",
+    "step3Desc": "Click copy and paste directly into your Instagram, TikTok or WhatsApp"
+  },
+  "showcase": {
+    "title": "Font Style Preview",
+    "ctaBtn": "See all fonts →"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions"
+  },
+  "footer": {
+    "tagline": "The best fonts and tools for Instagram. Copy and paste beautiful letters for free!",
+    "tools": "Tools",
+    "popularFonts": "Popular Fonts",
+    "info": "Information",
+    "fontLinks": ["Cursive Fonts", "Bold Fonts", "Aesthetic Fonts", "Gothic Fonts", "Fonts for Bio"],
+    "madeIn": "Made with ❤️ in Brazil 🇧🇷",
+    "rights": "All rights reserved.",
+    "howToUse": "How to use"
+  },
+  "fontGen": {
+    "pageTitle": "✍️ Instagram Font Generator",
+    "pageSubtitle": "Transform any text into +200 beautiful fonts to copy and paste — cursive, gothic, aesthetic, emoji and decorative symbol styles.",
+    "tags": ["200+ styles", "Instant copy", "100% free", "No sign-up"],
+    "inputLabel": "Type your text to transform into different fonts",
+    "placeholder": "e.g. Your Name, Your Phrase...",
+    "charCount": "{count}/200 characters",
+    "clear": "Clear",
+    "search": "Search style...",
+    "styles": "{count} styles",
+    "copyAll": "Copy All",
+    "copy": "Copy",
+    "copied": "✓ Copied!",
+    "emptyTitle": "Type something to see fonts",
+    "emptyDesc": "Over 200 beautiful font styles will appear here instantly",
+    "filterAll": "All",
+    "filterTrending": "🔥 Trending",
+    "seoTitle": "About Instagram Fonts",
+    "faqTitle": "Frequently Asked Questions"
+  },
+  "bio": {
+    "pageTitle": "Instagram Bio Generator with AI",
+    "pageSubtitle": "Type keywords about yourself and our AI creates unique, beautiful bios for your Instagram profile.",
+    "poweredBy": "🤖 AI Powered",
+    "inputLabel": "Keywords about you or your profile",
+    "placeholder": "e.g. photographer, travel, coffee, nature...",
+    "toneLabel": "Tone / Style",
+    "submitBtn": "Generate Bios with AI",
+    "outputLabel": "Generated bios",
+    "loading": "Generating with AI...",
+    "tipsTitle": "Tips for a Perfect Bio"
+  },
+  "captions": {
+    "pageTitle": "Instagram Caption Generator with AI",
+    "pageSubtitle": "Describe the theme of your post and our AI creates unique, engaging captions.",
+    "poweredBy": "🤖 AI Powered",
+    "inputLabel": "Describe your post theme or context",
+    "placeholder": "e.g. beach photo at sunset with friends...",
+    "submitBtn": "Generate Captions with AI",
+    "outputLabel": "Generated captions"
+  },
+  "names": {
+    "pageTitle": "Instagram Username Generator",
+    "pageSubtitle": "Find the perfect name for your Instagram profile. Our AI creates unique and creative usernames.",
+    "badge": "✨ New",
+    "inputLabel": "What is your profile about? (keywords)",
+    "placeholder": "e.g. fashion, fitness, healthy cooking...",
+    "submitBtn": "Generate Names with AI",
+    "outputLabel": "Suggested names",
+    "tipsTitle": "Tips for Choosing Your Username"
+  },
+  "common": {
+    "home": "Home",
+    "breadcrumbSep": "/"
+  }
+}

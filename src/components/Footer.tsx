@@ -1,0 +1,92 @@
+import Link from 'next/link';
+import { siteConfig } from '@/lib/constants';
+
+const toolLinks = [
+  { href: '/', label: '✍️ Gerador de Fontes' },
+  { href: '/gerador-de-bio-instagram', label: '🤖 Bio para Instagram' },
+  { href: '/gerador-de-legendas', label: '📸 Gerador de Legendas' },
+  { href: '/gerador-de-nomes-instagram', label: '🎯 Nomes para Instagram' },
+  { href: '/gerador-de-apelidos', label: '😄 Gerador de Apelidos' },
+];
+
+const popularLinks = [
+  'Fontes Cursivas',
+  'Fontes Negrito',
+  'Fontes Estéticas',
+  'Fontes Góticas',
+  'Fontes para Bio',
+];
+
+const infoLinks = [
+  { href: '/', label: 'Início' },
+  { href: '/artigos', label: 'Artigos' },
+  { href: '/gerador-de-bio-instagram', label: 'Bio com IA' },
+];
+
+export function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="border-t border-[var(--border)] bg-[var(--card)] mt-16">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="lg:col-span-1">
+            <Link href="/" className="flex items-center gap-2 text-[var(--fg)] no-underline mb-3">
+              <span className="text-2xl">✍️</span>
+              <span className="font-bold text-lg">{siteConfig.name}</span>
+            </Link>
+            <p className="text-sm text-[var(--fg-faint)] leading-relaxed">
+              As melhores fontes e ferramentas para Instagram. Grátis, rápido e sem cadastro.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-semibold text-sm text-[var(--fg)] mb-3 uppercase tracking-wider">Ferramentas</h3>
+            <ul className="space-y-2">
+              {toolLinks.map(tool => (
+                <li key={tool.href}>
+                  <Link href={tool.href} className="text-sm text-[var(--fg-muted)] hover:text-[var(--color-accent)] transition-colors">
+                    {tool.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-semibold text-sm text-[var(--fg)] mb-3 uppercase tracking-wider">Fontes Populares</h3>
+            <ul className="space-y-2">
+              {popularLinks.map(cat => (
+                <li key={cat}>
+                  <Link href="/" className="text-sm text-[var(--fg-muted)] hover:text-[var(--color-accent)] transition-colors">
+                    {cat}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-semibold text-sm text-[var(--fg)] mb-3 uppercase tracking-wider">Informações</h3>
+            <ul className="space-y-2">
+              {infoLinks.map(item => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-sm text-[var(--fg-muted)] hover:text-[var(--color-accent)] transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 border-t border-[var(--border)] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-[var(--fg-faint)]">
+            © {year} {siteConfig.name}. Todos os direitos reservados.
+          </p>
+          <p className="text-xs text-[var(--fg-faint)]">Feito com ❤️ no Brasil 🇧🇷</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

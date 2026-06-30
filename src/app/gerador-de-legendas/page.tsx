@@ -1,0 +1,96 @@
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { AiToolForm } from '@/components/tools/AiToolForm';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Gerador de Legendas para Instagram com IA — FontesIG',
+  description:
+    'Gere legendas virais para o Instagram com inteligência artificial. Mais de 6 tons disponíveis: viral, estético, casual, negócios e mais. Grátis!',
+  path: '/gerador-de-legendas',
+});
+
+const faqs = [
+  {
+    question: 'Como criar legendas virais para o Instagram?',
+    answer:
+      'Nossa IA analisa o tema que você fornece e cria legendas otimizadas para engajamento. Escolha o tom "Viral" para legendas mais impactantes.',
+  },
+  {
+    question: 'Posso usar as legendas para Reels e Stories também?',
+    answer:
+      'Sim! As legendas geradas funcionam para posts do feed, Reels, Stories e até YouTube Shorts e TikTok.',
+  },
+  {
+    question: 'As legendas incluem hashtags?',
+    answer:
+      'Dependendo do tom escolhido, a IA pode incluir hashtags sugeridas. Você sempre pode editar o texto antes de publicar.',
+  },
+];
+
+export default function GeradorDeLegendas() {
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([
+        { name: 'Início', path: '/' },
+        { name: 'Gerador de Legendas', path: '/gerador-de-legendas' },
+      ])} />
+      <JsonLd data={faqJsonLd(faqs)} />
+
+      <section className="border-b border-[var(--border)] bg-[var(--card)] py-10">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <nav className="mb-4 flex items-center gap-2 text-sm text-[var(--fg-faint)]">
+            <Link href="/" className="hover:text-[var(--color-accent)] transition-colors">Início</Link>
+            <span>/</span>
+            <span className="text-[var(--fg)]">Gerador de Legendas</span>
+          </nav>
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-xs font-medium text-purple-700 dark:border-purple-800 dark:bg-purple-900/20 dark:text-purple-400">
+            🤖 Powered by IA
+          </div>
+          <h1 className="mb-3 text-3xl font-extrabold text-[var(--fg)] sm:text-4xl">
+            Gerador de Legendas para Instagram com IA
+          </h1>
+          <p className="text-[var(--fg-muted)] leading-relaxed">
+            Descreva o tema do seu post e nossa IA cria legendas únicas, criativas e otimizadas
+            para engajamento. Funciona para feed, Reels, Stories e muito mais.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-10">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <AiToolForm
+            endpoint="/api/gerar-legenda"
+            inputLabel="Descreva o tema ou contexto do seu post"
+            inputPlaceholder="Ex: foto na praia ao pôr do sol com amigos, viagem para Fernando de Noronha..."
+            tones={[
+              { value: 'viral', label: 'Viral', emoji: '🔥' },
+              { value: 'aesthetic', label: 'Estético', emoji: '✨' },
+              { value: 'casual', label: 'Casual', emoji: '😊' },
+              { value: 'business', label: 'Negócios', emoji: '💼' },
+              { value: 'funny', label: 'Engraçado', emoji: '😂' },
+              { value: 'inspirational', label: 'Inspirador', emoji: '💪' },
+            ]}
+            outputLabel="Legendas geradas"
+            submitLabel="Gerar Legendas com IA"
+          />
+        </div>
+      </section>
+
+      <section className="border-t border-[var(--border)] bg-[var(--card)] py-12">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <h2 className="mb-6 text-2xl font-bold text-[var(--fg)]">Perguntas Frequentes</h2>
+          <div className="flex flex-col gap-4">
+            {faqs.map(faq => (
+              <div key={faq.question} className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5">
+                <h3 className="mb-2 font-semibold text-[var(--fg)]">{faq.question}</h3>
+                <p className="text-sm text-[var(--fg-muted)] leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s http://localhost:3001)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(kill 6033)"
+    ]
+  }
+}

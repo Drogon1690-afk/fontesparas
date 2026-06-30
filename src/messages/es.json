@@ -1,0 +1,110 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "fontGenerator": "Generador de Fuentes",
+    "bioInstagram": "Bio IG",
+    "captions": "Subtítulos",
+    "names": "Nombres"
+  },
+  "hero": {
+    "badge": "🔥 Más de 200 estilos de letras disponibles",
+    "title1": "Generador de",
+    "title2": "Fuentes para Instagram",
+    "subtitle": "Transforma cualquier texto en +200 letras bonitas para copiar y pegar. Fuentes cursivas, góticas, estéticas y mucho más — ¡gratis y sin registro!",
+    "ctaFonts": "✍️ Generar Letras Ahora",
+    "ctaBio": "🤖 Bio con IA",
+    "examplesLabel": "Ejemplos de letras diferentes:"
+  },
+  "stats": {
+    "styles": "Estilos de letras",
+    "copies": "Copias realizadas",
+    "free": "Gratis",
+    "noSignup": "Registros necesarios"
+  },
+  "tools": {
+    "title": "Nuestras Herramientas",
+    "subtitle": "Todo lo que necesitas para triunfar en Instagram",
+    "access": "Acceder →"
+  },
+  "howItWorks": {
+    "title": "¿Cómo Usar las Fuentes para Instagram?",
+    "step1Title": "Escribe el texto",
+    "step1Desc": "Ingresa el nombre, frase o bio que deseas transformar en letras diferentes",
+    "step2Title": "Elige la fuente",
+    "step2Desc": "+200 estilos de letras bonitas aparecen instantáneamente",
+    "step3Title": "Copia y pega",
+    "step3Desc": "Haz clic en copiar y pega directo en tu Instagram, TikTok o WhatsApp"
+  },
+  "showcase": {
+    "title": "Vista Previa de las Letras Diferentes",
+    "ctaBtn": "Ver todas las letras →"
+  },
+  "faq": {
+    "title": "Preguntas Frecuentes"
+  },
+  "footer": {
+    "tagline": "Las mejores fuentes y herramientas para Instagram. ¡Copia y pega letras bonitas gratis!",
+    "tools": "Herramientas",
+    "popularFonts": "Letras Populares",
+    "info": "Información",
+    "fontLinks": ["Letras Cursivas", "Letras en Negrita", "Letras Estéticas", "Letras Góticas", "Letras para Bio"],
+    "madeIn": "Hecho con ❤️ en Brasil 🇧🇷",
+    "rights": "Todos los derechos reservados.",
+    "howToUse": "Cómo usar"
+  },
+  "fontGen": {
+    "pageTitle": "✍️ Generador de Fuentes para Instagram",
+    "pageSubtitle": "Transforma cualquier texto en más de +200 letras bonitas para copiar y pegar — fuentes cursivas, góticas, estéticas, con emojis y símbolos decorativos.",
+    "tags": ["200+ estilos", "Copia instantánea", "100% gratis", "Sin registro"],
+    "inputLabel": "Escribe tu texto para transformar en letras diferentes",
+    "placeholder": "Ej: Tu Nombre, Tu Frase...",
+    "charCount": "{count}/200 caracteres",
+    "clear": "Limpiar",
+    "search": "Buscar estilo...",
+    "styles": "{count} estilos",
+    "copyAll": "Copiar Todo",
+    "copy": "Copiar",
+    "copied": "✓ ¡Copiado!",
+    "emptyTitle": "Escribe algo para ver las fuentes",
+    "emptyDesc": "Más de 200 estilos de letras bonitas aparecerán aquí instantáneamente",
+    "filterAll": "Todos",
+    "filterTrending": "🔥 Trending",
+    "seoTitle": "Sobre las Fuentes para Instagram",
+    "faqTitle": "Preguntas Frecuentes"
+  },
+  "bio": {
+    "pageTitle": "Generador de Bio para Instagram con IA",
+    "pageSubtitle": "Escribe palabras sobre ti y nuestra IA crea bios únicas y bonitas para tu perfil de Instagram.",
+    "poweredBy": "🤖 Con IA",
+    "inputLabel": "Palabras clave sobre ti o tu perfil",
+    "placeholder": "Ej: fotógrafa, viajes, café, naturaleza...",
+    "toneLabel": "Tono / Estilo",
+    "submitBtn": "Generar Bios con IA",
+    "outputLabel": "Bios generadas",
+    "loading": "Generando con IA...",
+    "tipsTitle": "Consejos para una Bio Perfecta"
+  },
+  "captions": {
+    "pageTitle": "Generador de Subtítulos para Instagram con IA",
+    "pageSubtitle": "Describe el tema de tu publicación y nuestra IA crea subtítulos únicos y creativos.",
+    "poweredBy": "🤖 Con IA",
+    "inputLabel": "Describe el tema o contexto de tu publicación",
+    "placeholder": "Ej: foto en la playa al atardecer con amigos...",
+    "submitBtn": "Generar Subtítulos con IA",
+    "outputLabel": "Subtítulos generados"
+  },
+  "names": {
+    "pageTitle": "Generador de Nombres para Instagram",
+    "pageSubtitle": "Encuentra el nombre perfecto para tu perfil de Instagram. Nuestra IA crea nombres únicos y creativos.",
+    "badge": "✨ Nuevo",
+    "inputLabel": "¿De qué trata tu perfil? (palabras clave)",
+    "placeholder": "Ej: moda femenina, fitness, cocina saludable...",
+    "submitBtn": "Generar Nombres con IA",
+    "outputLabel": "Nombres sugeridos",
+    "tipsTitle": "Consejos para Elegir tu Nombre"
+  },
+  "common": {
+    "home": "Inicio",
+    "breadcrumbSep": "/"
+  }
+}

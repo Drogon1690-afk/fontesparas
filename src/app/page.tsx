@@ -1,0 +1,171 @@
+import type { Metadata } from 'next';
+import { buildPageMetadata, faqJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { FontGenerator } from '@/components/tools/FontGenerator';
+import { siteConfig } from '@/lib/constants';
+import Link from 'next/link';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Gerador de Fontes para Instagram ✨ +500 Letras Diferentes Copiar e Colar | FontesParaIG',
+  description:
+    'Gerador de fontes para Instagram grátis! +500 letras bonitas para copiar e colar. Transforme sua bio, legendas e comentários com letras cursivas, góticas, estéticas e muito mais. Sem cadastro!',
+  path: '/',
+});
+
+const faqs = [
+  {
+    question: 'Como usar o gerador de fontes para Instagram?',
+    answer: 'Digite seu texto no campo acima, escolha o estilo que preferir e clique em "Copiar". Depois cole direto no Instagram, TikTok, WhatsApp ou onde quiser.',
+  },
+  {
+    question: 'As fontes funcionam no Instagram?',
+    answer: 'Sim! Usamos caracteres Unicode especiais que funcionam em qualquer plataforma que aceite texto: Instagram, TikTok, WhatsApp, Twitter, bio, legendas e comentários.',
+  },
+  {
+    question: 'Preciso baixar algum aplicativo ou fazer cadastro?',
+    answer: 'Não! O FontesParaIG é 100% gratuito e funciona direto no navegador. Sem app, sem cadastro, sem limite de uso.',
+  },
+  {
+    question: 'Quantos estilos de fonte estão disponíveis?',
+    answer: 'Mais de 500 estilos únicos: cursivas, góticas, negrito, itálico, estético, bubble, emoji, fancy, vaporwave, y2k, aesthetic e muito mais. Novos estilos são adicionados regularmente.',
+  },
+  {
+    question: 'Posso usar as fontes na bio do Instagram?',
+    answer: 'Sim! Nossas fontes funcionam perfeitamente na bio, no nome de usuário, nas legendas, comentários e stories do Instagram.',
+  },
+  {
+    question: 'Por que as letras aparecem diferentes no Instagram?',
+    answer: 'Usamos caracteres do alfabeto Unicode (letras matemáticas especiais) que qualquer dispositivo pode exibir, por isso parecem fontes diferentes mas são na verdade caracteres de texto comuns.',
+  },
+];
+
+export default function HomePage() {
+  return (
+    <>
+      <JsonLd data={faqJsonLd(faqs)} />
+
+      {/* Hero */}
+      <section className="hero-gradient border-b border-[var(--border)] py-10 sm:py-14">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/10 px-4 py-1.5 text-sm font-medium text-[var(--color-accent)]">
+            🔥 Mais de 500 estilos disponíveis — 100% grátis
+          </div>
+          <h1 className="mb-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl text-[var(--fg)]">
+            Gerador de{' '}
+            <span className="gradient-text">Fontes para Instagram</span>
+          </h1>
+          <p className="mx-auto mb-3 max-w-2xl text-base text-[var(--fg-muted)] leading-relaxed">
+            Digite seu texto e copie +500 letras bonitas para bio, legendas e comentários.
+            Letras cursivas, góticas, estéticas, emojis e muito mais — <strong>copiar e colar</strong> em segundos!
+          </p>
+          {/* Keyword-rich subtitle for SEO */}
+          <p className="mx-auto mb-6 max-w-xl text-sm text-[var(--fg-faint)]">
+            Fontes para Instagram • Letras diferentes • Letras bonitas • Bio bonita • Gerador de letras grátis
+          </p>
+        </div>
+      </section>
+
+      {/* MAIN TOOL — Font Generator */}
+      <section className="py-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <FontGenerator />
+        </div>
+      </section>
+
+      {/* Other Tools */}
+      <section className="border-t border-[var(--border)] bg-[var(--card)] py-12">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <h2 className="mb-2 text-center text-2xl font-bold text-[var(--fg)]">Mais Ferramentas para Instagram</h2>
+          <p className="mb-8 text-center text-sm text-[var(--fg-muted)]">Tudo que você precisa para arrasar nas redes sociais</p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {[
+              { href: '/gerador-de-bio-instagram', icon: '🤖', title: 'Gerador de Bio', desc: 'Bio bonita e criativa para o Instagram. Estilos: estético, engraçado, profissional e viral.', badge: 'Novo' },
+              { href: '/gerador-de-legendas', icon: '📸', title: 'Gerador de Legendas', desc: 'Legendas virais para fotos e reels. Copie e cole direto no Instagram.', badge: 'Popular' },
+              { href: '/gerador-de-nomes-instagram', icon: '✨', title: 'Gerador de Nomes', desc: 'Nomes criativos e únicos para o seu perfil do Instagram.', badge: 'Grátis' },
+            ].map(tool => (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                className="flex flex-col gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 no-underline hover:border-[var(--color-accent)] transition-colors group"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-3xl">{tool.icon}</span>
+                  <span className="rounded-full bg-[var(--color-accent)]/15 px-2 py-0.5 text-xs font-bold text-[var(--color-accent)]">{tool.badge}</span>
+                </div>
+                <h3 className="font-semibold text-[var(--fg)] group-hover:text-[var(--color-accent)] transition-colors">{tool.title}</h3>
+                <p className="text-sm text-[var(--fg-faint)]">{tool.desc}</p>
+                <span className="mt-auto text-sm font-medium text-[var(--color-accent)]">Acessar →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="py-12">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <h2 className="mb-8 text-center text-2xl font-bold text-[var(--fg)]">Como Usar as Fontes para Instagram?</h2>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {[
+              { icon: '⌨️', title: '1. Digite o texto', desc: 'Insira seu nome, frase, bio ou legenda no campo acima' },
+              { icon: '✨', title: '2. Escolha o estilo', desc: '+500 estilos únicos aparecem instantaneamente para você escolher' },
+              { icon: '📋', title: '3. Copie e cole', desc: 'Clique em Copiar e cole direto no seu Instagram, WhatsApp ou TikTok' },
+            ].map(item => (
+              <div key={item.title} className="text-center">
+                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-accent)]/10 text-2xl">
+                  {item.icon}
+                </div>
+                <h3 className="mb-1 font-semibold text-[var(--fg)]">{item.title}</h3>
+                <p className="text-sm text-[var(--fg-faint)]">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SEO Content */}
+      <section className="border-t border-[var(--border)] bg-[var(--card)] py-12">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <h2 className="mb-4 text-2xl font-bold text-[var(--fg)]">Letras Bonitas para Copiar e Colar — {siteConfig.name}</h2>
+          <div className="prose prose-sm max-w-none text-[var(--fg-muted)] space-y-3">
+            <p>
+              O <strong className="text-[var(--fg)]">FontesParaIG</strong> é o melhor gerador de <strong className="text-[var(--fg)]">fontes para Instagram</strong> grátis do Brasil.
+              Com mais de 500 estilos de <strong className="text-[var(--fg)]">letras diferentes</strong>, você transforma qualquer texto em algo único e estético para usar na sua bio, legendas, nomes e comentários.
+            </p>
+            <p>
+              Nossa ferramenta de <strong className="text-[var(--fg)]">converter letras</strong> usa caracteres Unicode especiais — os mesmos que grandes criadores de conteúdo usam para
+              deixar o perfil mais bonito. As <strong className="text-[var(--fg)]">letras cursivas</strong>, góticas, em negrito e estéticas funcionam em qualquer dispositivo.
+            </p>
+            <p>
+              Diferente de outros sites, o FontesParaIG oferece <strong className="text-[var(--fg)]">letras bonitas copiar e colar</strong> com filtros por categoria,
+              busca por estilo, modo escuro e compatibilidade total com mobile. Tudo isso sem precisar de cadastro ou instalar aplicativo.
+            </p>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-2">
+            {['Fontes Cursivas', 'Letras Góticas', 'Bio Bonita', 'Letras Estéticas', 'Letras Diferentes', 'Copiar e Colar', 'Bubble Letters', 'Letras Fancy', 'Vaporwave', 'Y2K Fonts'].map(tag => (
+              <span key={tag} className="rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--fg-muted)]">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-12">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <h2 className="mb-8 text-center text-2xl font-bold text-[var(--fg)]">Perguntas Frequentes</h2>
+          <div className="flex flex-col gap-4">
+            {faqs.map(faq => (
+              <div key={faq.question} className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5">
+                <h3 className="mb-2 font-semibold text-[var(--fg)]">{faq.question}</h3>
+                <p className="text-sm text-[var(--fg-muted)] leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

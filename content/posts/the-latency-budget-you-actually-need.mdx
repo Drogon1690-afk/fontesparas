@@ -1,0 +1,58 @@
+---
+title: "The Latency Budget You Actually Need"
+description: "Most teams set latency targets backwards. Start from user perception, not percentile charts."
+slug: the-latency-budget-you-actually-need
+date: "2025-11-12"
+updated: "2025-11-18"
+author: Elena Vasquez
+category: Engineering
+tags:
+  - performance
+  - architecture
+  - sre
+featured: true
+coverImage: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&h=675&fit=crop"
+coverImageAlt: "Server racks with blue indicator lights in a data center aisle"
+---
+
+Every platform team I've joined has a slide deck with a latency SLO. P99 under 200ms. P99.9 under 500ms. The numbers are rarely questioned because they sound reasonable. What gets lost is *who* those numbers serve and *what happens* when you miss them by ten milliseconds versus ten seconds.
+
+## Start from the interaction, not the histogram
+
+Before you open Grafana, write down the user action you're protecting. A checkout flow and a background sync job do not belong on the same budget. I use a simple worksheet:
+
+1. **Perceived wait** — How long before the UI feels broken?
+2. **Recovery path** — Can the user retry without losing work?
+3. **Business cost** — Revenue, trust, or support tickets per minute of degradation?
+
+For Meridian's own search (client-side, under 50 posts), sub-100ms feels instant. For a payment authorization, 800ms is already anxious. The budget follows the feeling.
+
+## Allocate across layers
+
+Once you have a top-line number — say 400ms end-to-end for an API read — split it explicitly:
+
+| Layer        | Budget | Notes                          |
+| ------------ | ------ | ------------------------------ |
+| Client       | 40ms   | Parsing, hydration, render     |
+| Network      | 80ms   | RTT at p95 geography           |
+| Gateway      | 30ms   | Auth, rate limit, routing      |
+| Service      | 200ms  | Business logic + DB            |
+| Serialization| 50ms   | JSON encode, compression       |
+
+When a layer consistently consumes its slice, that's a design conversation — not a tuning sprint. I've seen teams chase database indexes for weeks when the real problem was an N+1 introduced in a "small" refactor two releases ago.
+
+## Measure what you ship
+
+Percentiles lie politely. Pair them with:
+
+- **Error budgets tied to latency** — Slow *and* failing is worse than either alone.
+- **Segmented traces** — Break down by tenant size, region, and feature flag cohort.
+- **Synthetic journeys** — Not just `/health`, but the path that pays the bills.
+
+## The cultural bit
+
+The hardest part isn't measurement. It's saying no when a feature wants "just one more" synchronous call. A latency budget is a contract with your future self. Treat it like one.
+
+If you're revisiting SLOs this quarter, start with one critical journey. Write the budget on paper. Bring it to design review before the next dependency gets added.
+
+**Further reading:** [Observability at scale](/blog/observability-without-the-dashboard-forest) explores how we instrument without drowning in dashboards.
