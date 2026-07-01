@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   }),
   metadataBase: new URL(siteConfig.url),
   icons: {
-    icon: '/favicon.svg',
-    apple: '/favicon.svg',
+    icon: '/favicon.svg?v=2',
+    apple: '/favicon.svg?v=2',
   },
   manifest: '/manifest.webmanifest',
 };
