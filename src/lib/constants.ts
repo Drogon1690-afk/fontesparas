@@ -13,6 +13,8 @@ export const navLinks = [
   { href: '/gerador-de-bio-instagram', label: 'Bio IG', labelEs: 'Bio IG', labelEn: 'Bio IG' },
   { href: '/gerador-de-legendas', label: 'Legendas', labelEs: 'Subtítulos', labelEn: 'Captions' },
   { href: '/gerador-de-nomes-instagram', label: 'Nomes', labelEs: 'Nombres', labelEn: 'Names' },
+  { href: '/emojis-para-copiar', label: 'Emojis', labelEs: 'Emojis', labelEn: 'Emojis' },
+  { href: '/gerador-de-hashtags', label: 'Hashtags', labelEs: 'Hashtags', labelEn: 'Hashtags' },
 ] as const;
 
 export const toolsNav = [
@@ -58,6 +60,28 @@ export const toolsNav = [
     descriptionEs: 'Nombres únicos y creativos para el perfil',
     descriptionEn: 'Unique creative names for your profile',
     icon: '✨',
+    badge: 'Novo',
+  },
+  {
+    href: '/emojis-para-copiar',
+    label: 'Emojis para Copiar',
+    labelEs: 'Emojis para Copiar',
+    labelEn: 'Emojis to Copy',
+    description: 'Centenas de emojis prontos para copiar',
+    descriptionEs: 'Cientos de emojis listos para copiar',
+    descriptionEn: 'Hundreds of emojis ready to copy',
+    icon: '😍',
+    badge: 'Grátis',
+  },
+  {
+    href: '/gerador-de-hashtags',
+    label: 'Gerador de Hashtags',
+    labelEs: 'Generador de Hashtags',
+    labelEn: 'Hashtag Generator',
+    description: 'Hashtags por nicho para mais alcance',
+    descriptionEs: 'Hashtags por nicho para más alcance',
+    descriptionEn: 'Niche hashtags for more reach',
+    icon: '🏷️',
     badge: 'Novo',
   },
 ] as const;

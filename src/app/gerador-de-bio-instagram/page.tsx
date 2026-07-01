@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { AiToolForm } from '@/components/tools/AiToolForm';
+import { RelatedTools } from '@/components/RelatedTools';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Gerador de Bio para Instagram com IA — FontesIG',
@@ -111,6 +112,8 @@ export default function GeradorDeBioPage() {
           </div>
         </div>
       </section>
+
+      <RelatedTools exclude="/gerador-de-bio-instagram" />
     </>
   );
 }

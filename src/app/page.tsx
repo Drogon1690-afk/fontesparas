@@ -82,6 +82,9 @@ export default function HomePage() {
               { href: '/gerador-de-bio-instagram', icon: '🤖', title: 'Gerador de Bio', desc: 'Bio bonita e criativa para o Instagram. Estilos: estético, engraçado, profissional e viral.', badge: 'Novo' },
               { href: '/gerador-de-legendas', icon: '📸', title: 'Gerador de Legendas', desc: 'Legendas virais para fotos e reels. Copie e cole direto no Instagram.', badge: 'Popular' },
               { href: '/gerador-de-nomes-instagram', icon: '✨', title: 'Gerador de Nomes', desc: 'Nomes criativos e únicos para o seu perfil do Instagram.', badge: 'Grátis' },
+              { href: '/gerador-de-apelidos', icon: '😄', title: 'Gerador de Apelidos', desc: 'Apelidos fofos, engraçados e estéticos para qualquer nome.', badge: 'Grátis' },
+              { href: '/emojis-para-copiar', icon: '😍', title: 'Emojis para Copiar', desc: 'Centenas de emojis prontos para copiar e colar em qualquer rede social.', badge: 'Grátis' },
+              { href: '/gerador-de-hashtags', icon: '🏷️', title: 'Gerador de Hashtags', desc: 'Hashtags por nicho para aumentar seu alcance no Instagram.', badge: 'Novo' },
             ].map(tool => (
               <Link
                 key={tool.href}

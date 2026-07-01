@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { buildPageMetadata } from '@/lib/seo';
 import { NicknameGenerator } from '@/components/tools/NicknameGenerator';
 import { JsonLd } from '@/components/JsonLd';
+import { RelatedTools } from '@/components/RelatedTools';
 import Link from 'next/link';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -73,6 +74,25 @@ export default function GeradorDeApelidosPage() {
 
       <section className="border-t border-[var(--border)] bg-[var(--card)] py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <h2 className="mb-4 text-2xl font-bold text-[var(--fg)]">Como Criar um Bom Apelido?</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {[
+              { icon: '🎨', title: 'Combine com a personalidade', desc: 'Escolha um estilo (fofo, engraçado, gamer) que combine com quem vai usar o apelido.' },
+              { icon: '🔤', title: 'Mantenha curto', desc: 'Apelidos curtos são mais fáceis de lembrar e de usar no dia a dia.' },
+              { icon: '💬', title: 'Teste antes de usar', desc: 'Fale o apelido em voz alta para ver se soa bem e é fácil de pronunciar.' },
+            ].map(tip => (
+              <div key={tip.title} className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-center">
+                <div className="mb-2 text-2xl">{tip.icon}</div>
+                <h3 className="mb-1 font-semibold text-[var(--fg)] text-sm">{tip.title}</h3>
+                <p className="text-xs text-[var(--fg-muted)]">{tip.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <h2 className="mb-6 text-2xl font-bold text-[var(--fg)]">Perguntas Frequentes</h2>
           <div className="flex flex-col gap-4">
             {faqs.map(faq => (
@@ -84,6 +104,8 @@ export default function GeradorDeApelidosPage() {
           </div>
         </div>
       </section>
+
+      <RelatedTools exclude="/gerador-de-apelidos" />
     </>
   );
 }

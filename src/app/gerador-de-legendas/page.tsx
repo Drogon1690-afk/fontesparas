@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { AiToolForm } from '@/components/tools/AiToolForm';
+import { RelatedTools } from '@/components/RelatedTools';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Gerador de Legendas para Instagram com IA — FontesIG',
@@ -80,6 +81,26 @@ export default function GeradorDeLegendas() {
 
       <section className="border-t border-[var(--border)] bg-[var(--card)] py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <h2 className="mb-4 text-2xl font-bold text-[var(--fg)]">Dicas para Legendas que Engajam</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {[
+              { icon: '❓', title: 'Faça perguntas', desc: 'Legendas com perguntas incentivam comentários e aumentam o engajamento.' },
+              { icon: '📖', title: 'Conte uma história', desc: 'Pessoas se conectam mais com legendas que contam algo, não só descrevem a foto.' },
+              { icon: '#️⃣', title: 'Use hashtags', desc: 'Combine com nosso Gerador de Hashtags para alcançar mais pessoas.' },
+              { icon: '⏰', title: 'Poste no horário certo', desc: 'Legendas boas funcionam melhor quando publicadas nos horários de pico do seu público.' },
+            ].map(tip => (
+              <div key={tip.title} className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
+                <div className="mb-2 text-2xl">{tip.icon}</div>
+                <h3 className="mb-1 font-semibold text-[var(--fg)]">{tip.title}</h3>
+                <p className="text-sm text-[var(--fg-muted)]">{tip.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <h2 className="mb-6 text-2xl font-bold text-[var(--fg)]">Perguntas Frequentes</h2>
           <div className="flex flex-col gap-4">
             {faqs.map(faq => (
@@ -91,6 +112,8 @@ export default function GeradorDeLegendas() {
           </div>
         </div>
       </section>
+
+      <RelatedTools exclude="/gerador-de-legendas" />
     </>
   );
 }
