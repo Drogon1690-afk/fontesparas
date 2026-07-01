@@ -36,8 +36,8 @@ export default function ContatoPage() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6 space-y-6">
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
             <h2 className="mb-2 font-semibold text-[var(--fg)]">E-mail</h2>
-            <a href="mailto:contato@fontesparaig.com.br" className="text-[var(--color-accent)] hover:underline">
-              contato@fontesparaig.com.br
+            <a href="mailto:contato@fontesig.com" className="text-[var(--color-accent)] hover:underline">
+              contato@fontesig.com
             </a>
             <p className="mt-2 text-sm text-[var(--fg-muted)]">
               Respondemos o mais rápido possível, geralmente em até 48 horas úteis.

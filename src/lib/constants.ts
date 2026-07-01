@@ -3,7 +3,7 @@ export const siteConfig = {
   tagline: 'Gerador de Fontes e Ferramentas para Instagram',
   description:
     'Gerador de fontes para Instagram grátis ✨ +200 letras bonitas para copiar e colar. Transforme sua bio, legendas e comentários com letras diferentes, cursivas, góticas, estéticas e muito mais!',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://fontesparaig.com.br',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://fontesig.com',
   locale: 'pt_BR',
 } as const;
 
