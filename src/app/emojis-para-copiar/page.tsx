@@ -4,6 +4,7 @@ import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { EmojiPicker } from '@/components/tools/EmojiPicker';
 import { RelatedTools } from '@/components/RelatedTools';
+import { ShareBar } from '@/components/ShareBar';
 import { emojiCategories, heartMeanings } from '@/lib/emoji-data';
 
 const totalEmojis = emojiCategories.reduce((sum, c) => sum + c.emojis.length, 0);
@@ -124,6 +125,7 @@ export default function EmojisPage() {
         </div>
       </section>
 
+      <ShareBar title="Emojis para Copiar e Colar — FontesParaIG" />
       <RelatedTools exclude="/emojis-para-copiar" />
     </>
   );

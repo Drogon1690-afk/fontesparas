@@ -4,6 +4,7 @@ import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { HashtagGenerator } from '@/components/tools/HashtagGenerator';
 import { RelatedTools } from '@/components/RelatedTools';
+import { ShareBar } from '@/components/ShareBar';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Gerador de Hashtags para Instagram ✨ Hashtags Grátis por Nicho | FontesParaIG',
@@ -96,6 +97,7 @@ export default function HashtagsPage() {
         </div>
       </section>
 
+      <ShareBar title="Gerador de Hashtags para Instagram — FontesParaIG" />
       <RelatedTools exclude="/gerador-de-hashtags" />
     </>
   );

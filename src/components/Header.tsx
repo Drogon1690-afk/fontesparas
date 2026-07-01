@@ -3,36 +3,42 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { siteConfig } from '@/lib/constants';
+import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
 
 const navLinks = [
-  { href: '/', label: 'Início' },
+  { href: '/', label: 'Home' },
   { href: '/gerador-de-bio-instagram', label: 'Bio IG' },
   { href: '/gerador-de-legendas', label: 'Legendas' },
   { href: '/gerador-de-nomes-instagram', label: 'Nomes' },
   { href: '/gerador-de-apelidos', label: 'Apelidos' },
+  { href: '/emojis-para-copiar', label: 'Emojis' },
+  { href: '/gerador-de-hashtags', label: 'Hashtags' },
+];
+
+const moreLinks = [
+  { href: '/sobre', label: 'Sobre Nós' },
+  { href: '/contato', label: 'Contato' },
+  { href: '/politica-de-privacidade', label: 'Política de Privacidade' },
+  { href: '/termos-de-uso', label: 'Termos de Uso' },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 text-[var(--fg)] no-underline">
-          <span className="text-2xl">✍️</span>
-          <span className="font-bold text-xl tracking-tight">{siteConfig.name}</span>
-          <span className="hidden text-xs text-[var(--fg-faint)] sm:block">.com.br</span>
-        </Link>
+        <Logo compact />
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Navegação principal">
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Navegação principal">
           {navLinks.map(link => (
             <Link
               key={link.href}
               href={link.href}
-              className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+              className={`rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
                 pathname === link.href
                   ? 'bg-[var(--color-accent)] text-white'
                   : 'text-[var(--fg-muted)] hover:bg-[var(--card)] hover:text-[var(--fg)]'
@@ -41,12 +47,36 @@ export function Header() {
               {link.label}
             </Link>
           ))}
+
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setMoreOpen(!moreOpen)}
+              onBlur={() => setTimeout(() => setMoreOpen(false), 150)}
+              className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--card)] hover:text-[var(--fg)]"
+            >
+              Mais ▾
+            </button>
+            {moreOpen && (
+              <div className="absolute right-0 top-full mt-1 w-56 rounded-xl border border-[var(--border)] bg-[var(--card)] p-2 shadow-lg">
+                {moreLinks.map(link => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="block rounded-lg px-3 py-2 text-sm text-[var(--fg-muted)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--fg)]"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <button
-            className="flex items-center justify-center rounded-lg p-2 text-[var(--fg-muted)] transition-colors hover:bg-[var(--card)] md:hidden"
+            className="flex items-center justify-center rounded-lg p-2 text-[var(--fg-muted)] transition-colors hover:bg-[var(--card)] lg:hidden"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Abrir menu"
             aria-expanded={menuOpen}
@@ -62,9 +92,9 @@ export function Header() {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-[var(--border)] bg-[var(--bg)] px-4 py-3 md:hidden">
+        <div className="border-t border-[var(--border)] bg-[var(--bg)] px-4 py-3 lg:hidden">
           <nav className="flex flex-col gap-1">
-            {navLinks.map(link => (
+            {[...navLinks, ...moreLinks].map(link => (
               <Link
                 key={link.href}
                 href={link.href}

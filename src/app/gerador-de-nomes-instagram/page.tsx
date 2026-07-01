@@ -4,6 +4,7 @@ import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { AiToolForm } from '@/components/tools/AiToolForm';
 import { RelatedTools } from '@/components/RelatedTools';
+import { ShareBar } from '@/components/ShareBar';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Gerador de Nomes para Instagram — Nomes Únicos e Estilosos | FontesIG',
@@ -112,6 +113,7 @@ export default function GeradorDeNomesPage() {
         </div>
       </section>
 
+      <ShareBar title="Gerador de Nomes para Instagram — FontesParaIG" />
       <RelatedTools exclude="/gerador-de-nomes-instagram" />
     </>
   );

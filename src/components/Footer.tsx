@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { siteConfig } from '@/lib/constants';
+import { Logo } from './Logo';
 
 const toolLinks = [
   { href: '/', label: '✍️ Gerador de Fontes' },
@@ -7,6 +8,8 @@ const toolLinks = [
   { href: '/gerador-de-legendas', label: '📸 Gerador de Legendas' },
   { href: '/gerador-de-nomes-instagram', label: '🎯 Nomes para Instagram' },
   { href: '/gerador-de-apelidos', label: '😄 Gerador de Apelidos' },
+  { href: '/emojis-para-copiar', label: '😍 Emojis para Copiar' },
+  { href: '/gerador-de-hashtags', label: '🏷️ Gerador de Hashtags' },
 ];
 
 const popularLinks = [
@@ -18,9 +21,12 @@ const popularLinks = [
 ];
 
 const infoLinks = [
-  { href: '/', label: 'Início' },
+  { href: '/', label: 'Home' },
+  { href: '/sobre', label: 'Sobre Nós' },
+  { href: '/contato', label: 'Contato' },
+  { href: '/politica-de-privacidade', label: 'Política de Privacidade' },
+  { href: '/termos-de-uso', label: 'Termos de Uso' },
   { href: '/artigos', label: 'Artigos' },
-  { href: '/gerador-de-bio-instagram', label: 'Bio com IA' },
 ];
 
 export function Footer() {
@@ -31,10 +37,9 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 text-[var(--fg)] no-underline mb-3">
-              <span className="text-2xl">✍️</span>
-              <span className="font-bold text-lg">{siteConfig.name}</span>
-            </Link>
+            <div className="mb-3">
+              <Logo />
+            </div>
             <p className="text-sm text-[var(--fg-faint)] leading-relaxed">
               As melhores fontes e ferramentas para Instagram. Grátis, rápido e sem cadastro.
             </p>

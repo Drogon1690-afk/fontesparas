@@ -4,6 +4,7 @@ import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { AiToolForm } from '@/components/tools/AiToolForm';
 import { RelatedTools } from '@/components/RelatedTools';
+import { ShareBar } from '@/components/ShareBar';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Gerador de Legendas para Instagram com IA — FontesIG',
@@ -113,6 +114,7 @@ export default function GeradorDeLegendas() {
         </div>
       </section>
 
+      <ShareBar title="Gerador de Legendas para Instagram com IA — FontesParaIG" />
       <RelatedTools exclude="/gerador-de-legendas" />
     </>
   );

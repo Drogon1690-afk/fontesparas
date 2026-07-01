@@ -3,6 +3,7 @@ import { buildPageMetadata } from '@/lib/seo';
 import { NicknameGenerator } from '@/components/tools/NicknameGenerator';
 import { JsonLd } from '@/components/JsonLd';
 import { RelatedTools } from '@/components/RelatedTools';
+import { ShareBar } from '@/components/ShareBar';
 import Link from 'next/link';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -105,6 +106,7 @@ export default function GeradorDeApelidosPage() {
         </div>
       </section>
 
+      <ShareBar title="Gerador de Apelidos — FontesParaIG" />
       <RelatedTools exclude="/gerador-de-apelidos" />
     </>
   );
