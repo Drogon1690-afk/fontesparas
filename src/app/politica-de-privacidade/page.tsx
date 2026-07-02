@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/constants';
 
 export const metadata: Metadata = buildPageMetadata({
   title: `Política de Privacidade | ${siteConfig.name}`,
-  description: 'Política de privacidade do FontesParaIG: como coletamos, usamos e protegemos os dados dos usuários.',
+  description: 'Política de privacidade do Fontes Para Instagram: como coletamos, usamos e protegemos os dados dos usuários.',
   path: '/politica-de-privacidade',
   noIndex: false,
 });

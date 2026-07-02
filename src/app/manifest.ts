@@ -4,24 +4,12 @@ import { siteConfig } from '@/lib/constants';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: siteConfig.name,
-    short_name: siteConfig.name,
+    short_name: 'Fontes IG',
     description: siteConfig.description,
-    start_url: '/tools/jumble-solver/today',
+    start_url: '/',
     display: 'standalone',
     background_color: '#faf8f5',
-    theme_color: '#1a1a2e',
-    shortcuts: [
-      {
-        name: "Today's Jumble",
-        short_name: 'Today',
-        url: '/tools/jumble-solver/today',
-      },
-      {
-        name: 'Jumble Solver',
-        short_name: 'Solver',
-        url: '/tools/jumble-solver',
-      },
-    ],
+    theme_color: '#f43f5e',
     icons: [
       {
         src: '/favicon.svg',

@@ -7,7 +7,7 @@ import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Gerador de Legendas para Instagram com IA — FontesIG',
+  title: 'Gerador de Legendas para Instagram com IA | Fontes Para Instagram',
   description:
     'Gere legendas virais para o Instagram com inteligência artificial. Mais de 6 tons disponíveis: viral, estético, casual, negócios e mais. Grátis!',
   path: '/gerador-de-legendas',
@@ -114,7 +114,7 @@ export default function GeradorDeLegendas() {
         </div>
       </section>
 
-      <ShareBar title="Gerador de Legendas para Instagram com IA — FontesParaIG" />
+      <ShareBar title="Gerador de Legendas para Instagram com IA | Fontes Para Instagram" />
       <RelatedTools exclude="/gerador-de-legendas" />
     </>
   );

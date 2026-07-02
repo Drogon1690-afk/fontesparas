@@ -10,7 +10,7 @@ import { emojiCategories, heartMeanings } from '@/lib/emoji-data';
 const totalEmojis = emojiCategories.reduce((sum, c) => sum + c.emojis.length, 0);
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Emojis para Copiar e Colar ✨ +${totalEmojis} Emojis Grátis | FontesParaIG`,
+  title: `Emojis para Copiar e Colar ✨ +${totalEmojis} Emojis Grátis | Fontes Para Instagram`,
   description: `Copie e cole mais de ${totalEmojis} emojis para Instagram, WhatsApp e TikTok. Carinhas, corações, animais, comida, símbolos aesthetic e combos prontos!`,
   path: '/emojis-para-copiar',
 });
@@ -125,7 +125,7 @@ export default function EmojisPage() {
         </div>
       </section>
 
-      <ShareBar title="Emojis para Copiar e Colar — FontesParaIG" />
+      <ShareBar title="Emojis para Copiar e Colar | Fontes Para Instagram" />
       <RelatedTools exclude="/emojis-para-copiar" />
     </>
   );

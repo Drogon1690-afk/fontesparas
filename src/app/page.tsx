@@ -8,7 +8,7 @@ import { siteConfig } from '@/lib/constants';
 import Link from 'next/link';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Gerador de Fontes para Instagram ✨ +500 Letras Diferentes Copiar e Colar | FontesParaIG',
+  title: 'Gerador de Fontes para Instagram ✨ +500 Letras Diferentes Copiar e Colar | Fontes Para Instagram',
   description:
     'Gerador de fontes para Instagram grátis! +500 letras bonitas para copiar e colar. Transforme sua bio, legendas e comentários com letras cursivas, góticas, estéticas e muito mais. Sem cadastro!',
   path: '/',
@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     question: 'Preciso baixar algum aplicativo ou fazer cadastro?',
-    answer: 'Não! O FontesParaIG é 100% gratuito e funciona direto no navegador. Sem app, sem cadastro, sem limite de uso.',
+    answer: 'Não! O Fontes Para Instagram é 100% gratuito e funciona direto no navegador. Sem app, sem cadastro, sem limite de uso.',
   },
   {
     question: 'Quantos estilos de fonte estão disponíveis?',
@@ -134,7 +134,7 @@ export default function HomePage() {
           <h2 className="mb-4 text-2xl font-bold text-[var(--fg)]">Letras Bonitas para Copiar e Colar — {siteConfig.name}</h2>
           <div className="prose prose-sm max-w-none text-[var(--fg-muted)] space-y-3">
             <p>
-              O <strong className="text-[var(--fg)]">FontesParaIG</strong> é o melhor gerador de <strong className="text-[var(--fg)]">fontes para Instagram</strong> grátis do Brasil.
+              O <strong className="text-[var(--fg)]">Fontes Para Instagram</strong> é o melhor gerador de <strong className="text-[var(--fg)]">fontes para Instagram</strong> grátis do Brasil.
               Com mais de 500 estilos de <strong className="text-[var(--fg)]">letras diferentes</strong>, você transforma qualquer texto em algo único e estético para usar na sua bio, legendas, nomes e comentários.
             </p>
             <p>
@@ -142,7 +142,7 @@ export default function HomePage() {
               deixar o perfil mais bonito. As <strong className="text-[var(--fg)]">letras cursivas</strong>, góticas, em negrito e estéticas funcionam em qualquer dispositivo.
             </p>
             <p>
-              Diferente de outros sites, o FontesParaIG oferece <strong className="text-[var(--fg)]">letras bonitas copiar e colar</strong> com filtros por categoria,
+              Diferente de outros sites, o Fontes Para Instagram oferece <strong className="text-[var(--fg)]">letras bonitas copiar e colar</strong> com filtros por categoria,
               busca por estilo, modo escuro e compatibilidade total com mobile. Tudo isso sem precisar de cadastro ou instalar aplicativo.
             </p>
           </div>
@@ -219,7 +219,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ShareBar title="Gerador de Fontes para Instagram — FontesParaIG" />
+      <ShareBar title="Gerador de Fontes para Instagram | Fontes Para Instagram" />
     </>
   );
 }
