@@ -3,6 +3,10 @@ compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = ".vercel/output/static"
 
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://fontesig.com"
+NEXT_PUBLIC_GA_MEASUREMENT_ID = "G-3EPE5TNGTR"
+
 [[kv_namespaces]]
 binding = "ARTICLES_KV"
 id = "af6b23f40714456b897e78653018d290"
