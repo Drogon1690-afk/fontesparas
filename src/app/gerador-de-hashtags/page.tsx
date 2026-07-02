@@ -7,7 +7,7 @@ import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Gerador de Hashtags para Instagram ✨ Hashtags Grátis por Nicho | Fontes Para Instagram',
+  title: 'Gerador de Hashtags para Instagram ✨ Hashtags Grátis por Nicho | Fontes IG',
   description: 'Gere hashtags para Instagram por nicho: moda, fitness, viagem, comida e mais. Aumente o alcance e engajamento das suas postagens. 100% grátis!',
   path: '/gerador-de-hashtags',
 });
@@ -97,7 +97,7 @@ export default function HashtagsPage() {
         </div>
       </section>
 
-      <ShareBar title="Gerador de Hashtags para Instagram | Fontes Para Instagram" />
+      <ShareBar title="Gerador de Hashtags para Instagram | Fontes IG" />
       <RelatedTools exclude="/gerador-de-hashtags" />
     </>
   );

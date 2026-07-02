@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/constants';
 
 export const metadata: Metadata = buildPageMetadata({
   title: `Contato | ${siteConfig.name}`,
-  description: 'Entre em contato com a equipe do Fontes Para Instagram. Envie dúvidas, sugestões ou parcerias.',
+  description: 'Entre em contato com a equipe do Fontes IG. Envie dúvidas, sugestões ou parcerias.',
   path: '/contato',
 });
 

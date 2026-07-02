@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/constants';
 
 export const metadata: Metadata = buildPageMetadata({
   title: `Termos de Uso | ${siteConfig.name}`,
-  description: 'Termos e condições de uso do Fontes Para Instagram. Leia antes de utilizar nossas ferramentas gratuitas.',
+  description: 'Termos e condições de uso do Fontes IG. Leia antes de utilizar nossas ferramentas gratuitas.',
   path: '/termos-de-uso',
 });
 

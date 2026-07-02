@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/constants';
 
 export const metadata: Metadata = buildPageMetadata({
   title: `Sobre Nós | ${siteConfig.name}`,
-  description: 'Conheça o Fontes Para Instagram, a plataforma gratuita de ferramentas para Instagram: gerador de fontes, bio, legendas, nomes, apelidos, emojis e hashtags.',
+  description: 'Conheça o Fontes IG, a plataforma gratuita de ferramentas para Instagram: gerador de fontes, bio, legendas, nomes, apelidos, emojis e hashtags.',
   path: '/sobre',
 });
 

@@ -7,7 +7,7 @@ import { ShareBar } from '@/components/ShareBar';
 import Link from 'next/link';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Gerador de Apelidos ✨ Apelidos Criativos e Divertidos | Fontes Para Instagram',
+  title: 'Gerador de Apelidos ✨ Apelidos Criativos e Divertidos | Fontes IG',
   description:
     'Gere apelidos criativos, fofos, engraçados e estéticos para qualquer nome. Perfeito para Instagram, jogos e WhatsApp. 100% grátis com IA!',
   path: '/gerador-de-apelidos',
@@ -106,7 +106,7 @@ export default function GeradorDeApelidosPage() {
         </div>
       </section>
 
-      <ShareBar title="Gerador de Apelidos | Fontes Para Instagram" />
+      <ShareBar title="Gerador de Apelidos | Fontes IG" />
       <RelatedTools exclude="/gerador-de-apelidos" />
     </>
   );

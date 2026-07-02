@@ -7,7 +7,7 @@ import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Gerador de Bio para Instagram com IA | Fontes Para Instagram',
+  title: 'Gerador de Bio para Instagram com IA | Fontes IG',
   description:
     'Gere bios incríveis para o Instagram com inteligência artificial. Escolha o tom: engraçado, profissional, estético ou viral. Grátis e sem cadastro!',
   path: '/gerador-de-bio-instagram',
@@ -114,7 +114,7 @@ export default function GeradorDeBioPage() {
         </div>
       </section>
 
-      <ShareBar title="Gerador de Bio para Instagram com IA | Fontes Para Instagram" />
+      <ShareBar title="Gerador de Bio para Instagram com IA | Fontes IG" />
       <RelatedTools exclude="/gerador-de-bio-instagram" />
     </>
   );

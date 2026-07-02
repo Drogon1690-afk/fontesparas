@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: 'Fontes Para Instagram',
+  name: 'Fontes IG',
   tagline: 'Gerador de Fontes e Ferramentas para Instagram',
   description:
     'Gerador de fontes para Instagram grátis ✨ +200 letras bonitas para copiar e colar. Transforme sua bio, legendas e comentários com letras diferentes, cursivas, góticas, estéticas e muito mais!',

@@ -7,7 +7,7 @@ import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Gerador de Nomes para Instagram — Nomes Únicos e Estilosos | Fontes Para Instagram',
+  title: 'Gerador de Nomes para Instagram — Nomes Únicos e Estilosos | Fontes IG',
   description:
     'Gere nomes únicos e criativos para o Instagram com IA. Encontre o nome perfeito para o seu perfil com estilos aesthetic, profissional, engraçado e mais!',
   path: '/gerador-de-nomes-instagram',
@@ -113,7 +113,7 @@ export default function GeradorDeNomesPage() {
         </div>
       </section>
 
-      <ShareBar title="Gerador de Nomes para Instagram | Fontes Para Instagram" />
+      <ShareBar title="Gerador de Nomes para Instagram | Fontes IG" />
       <RelatedTools exclude="/gerador-de-nomes-instagram" />
     </>
   );
