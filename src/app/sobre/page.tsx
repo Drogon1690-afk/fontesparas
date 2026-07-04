@@ -42,7 +42,7 @@ export default function SobrePage() {
           </p>
           <p>
             Nossa plataforma conta com o <Link href="/" className="text-[var(--color-accent)] hover:underline">Gerador de Fontes para Instagram</Link>,
-            com mais de 500 estilos de letras diferentes para bio, legendas e comentários; o{' '}
+            com mais de 900 estilos de letras diferentes para bio, legendas e comentários; o{' '}
             <Link href="/gerador-de-bio-instagram" className="text-[var(--color-accent)] hover:underline">Gerador de Bio com IA</Link>,
             que cria biografias únicas em segundos; o{' '}
             <Link href="/gerador-de-legendas" className="text-[var(--color-accent)] hover:underline">Gerador de Legendas</Link>,

@@ -8,9 +8,9 @@ import { siteConfig } from '@/lib/constants';
 import Link from 'next/link';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Gerador de Fontes para Instagram ✨ +500 Letras Diferentes Copiar e Colar | Fontes IG',
+  title: 'Gerador de Fontes para Instagram ✨ +900 Letras Diferentes Copiar e Colar | Fontes IG',
   description:
-    'Gerador de fontes para Instagram grátis! +500 letras bonitas para copiar e colar. Transforme sua bio, legendas e comentários com letras cursivas, góticas, estéticas e muito mais. Sem cadastro!',
+    'Gerador de fontes para Instagram grátis! +900 letras bonitas para copiar e colar. Transforme sua bio, legendas e comentários com letras cursivas, góticas, estéticas e muito mais. Sem cadastro!',
   path: '/',
 });
 
@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     question: 'Quantos estilos de fonte estão disponíveis?',
-    answer: 'Mais de 500 estilos únicos: cursivas, góticas, negrito, itálico, estético, bubble, emoji, fancy, vaporwave, y2k, aesthetic e muito mais. Novos estilos são adicionados regularmente.',
+    answer: 'Mais de 900 estilos únicos: cursivas, góticas, negrito, itálico, estético, bubble, emoji, fancy, vaporwave, y2k, aesthetic e muito mais. Novos estilos são adicionados regularmente.',
   },
   {
     question: 'Posso usar as fontes na bio do Instagram?',
@@ -50,14 +50,14 @@ export default function HomePage() {
       <section className="hero-gradient border-b border-[var(--border)] py-10 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/10 px-4 py-1.5 text-sm font-medium text-[var(--color-accent)]">
-            🔥 Mais de 500 estilos disponíveis — 100% grátis
+            🔥 Mais de 900 estilos disponíveis — 100% grátis
           </div>
           <h1 className="mb-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl text-[var(--fg)]">
             Gerador de{' '}
             <span className="gradient-text">Fontes para Instagram</span>
           </h1>
           <p className="mx-auto mb-3 max-w-2xl text-base text-[var(--fg-muted)] leading-relaxed">
-            Digite seu texto e copie +500 letras bonitas para bio, legendas e comentários.
+            Digite seu texto e copie +900 letras bonitas para bio, legendas e comentários.
             Letras cursivas, góticas, estéticas, emojis e muito mais — <strong>copiar e colar</strong> em segundos!
           </p>
           {/* Keyword-rich subtitle for SEO */}
@@ -113,7 +113,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             {[
               { icon: '⌨️', title: '1. Digite o texto', desc: 'Insira seu nome, frase, bio ou legenda no campo acima' },
-              { icon: '✨', title: '2. Escolha o estilo', desc: '+500 estilos únicos aparecem instantaneamente para você escolher' },
+              { icon: '✨', title: '2. Escolha o estilo', desc: '+900 estilos únicos aparecem instantaneamente para você escolher' },
               { icon: '📋', title: '3. Copie e cole', desc: 'Clique em Copiar e cole direto no seu Instagram, WhatsApp ou TikTok' },
             ].map(item => (
               <div key={item.title} className="text-center">
@@ -135,7 +135,7 @@ export default function HomePage() {
           <div className="prose prose-sm max-w-none text-[var(--fg-muted)] space-y-3">
             <p>
               O <strong className="text-[var(--fg)]">Fontes IG</strong> é o melhor gerador de <strong className="text-[var(--fg)]">fontes para Instagram</strong> grátis do Brasil.
-              Com mais de 500 estilos de <strong className="text-[var(--fg)]">letras diferentes</strong>, você transforma qualquer texto em algo único e estético para usar na sua bio, legendas, nomes e comentários.
+              Com mais de 900 estilos de <strong className="text-[var(--fg)]">letras diferentes</strong>, você transforma qualquer texto em algo único e estético para usar na sua bio, legendas, nomes e comentários.
             </p>
             <p>
               Nossa ferramenta de <strong className="text-[var(--fg)]">converter letras</strong> usa caracteres Unicode especiais — os mesmos que grandes criadores de conteúdo usam para

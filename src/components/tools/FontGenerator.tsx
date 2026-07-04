@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useCallback, useRef } from 'react';
+import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { getAllStyles, getCategories, type FontStyle } from '@/lib/font-engine';
 
 interface StyleResult {
@@ -10,12 +10,15 @@ interface StyleResult {
 
 type FilterMode = 'all' | 'trending' | string;
 
+const PAGE_SIZE = 60;
+
 export function FontGenerator() {
   const [inputText, setInputText] = useState('');
   const [filter, setFilter] = useState<FilterMode>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [allCopied, setAllCopied] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const categories = useMemo(() => getCategories(), []);
@@ -46,6 +49,15 @@ export function FontGenerator() {
 
     return results;
   }, [allResults, filter, searchQuery]);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [filter, searchQuery, inputText]);
+
+  const visibleResults = useMemo(
+    () => filteredResults.slice(0, visibleCount),
+    [filteredResults, visibleCount],
+  );
 
   const handleCopy = useCallback(async (text: string, id: string) => {
     try {
@@ -171,7 +183,7 @@ export function FontGenerator() {
             Digite algo para ver as fontes
           </h3>
           <p className="text-sm text-[var(--fg-faint)]">
-            Mais de 150 estilos únicos aparecerão aqui instantaneamente
+            Mais de 900 estilos únicos aparecerão aqui instantaneamente
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-2 text-xs text-[var(--fg-faint)]">
             {['𝓢𝓮𝓾 𝓝𝓸𝓶𝓮', '★ Seu Nome ★', '꧁ 𝕊𝕖𝕦 𝕹𝕠𝕞𝕖 ꧂', '🔥𝐍𝐎𝐌𝐄🔥'].map(ex => (
@@ -193,18 +205,34 @@ export function FontGenerator() {
         </div>
       )}
 
-      {filteredResults.length > 0 && (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredResults.map(({ style, result }) => (
-            <StyleCard
-              key={style.id}
-              style={style}
-              result={result}
-              isCopied={copiedId === style.id}
-              onCopy={() => handleCopy(result, style.id)}
-            />
-          ))}
-        </div>
+      {visibleResults.length > 0 && (
+        <>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleResults.map(({ style, result }) => (
+              <StyleCard
+                key={style.id}
+                style={style}
+                result={result}
+                isCopied={copiedId === style.id}
+                onCopy={() => handleCopy(result, style.id)}
+              />
+            ))}
+          </div>
+
+          {visibleCount < filteredResults.length && (
+            <div className="mt-6 flex flex-col items-center gap-2">
+              <p className="text-xs text-[var(--fg-faint)]">
+                Mostrando {visibleResults.length} de {filteredResults.length} estilos
+              </p>
+              <button
+                onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
+                className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-6 py-2.5 text-sm font-semibold text-[var(--fg)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+              >
+                Carregar Mais Estilos ↓
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
