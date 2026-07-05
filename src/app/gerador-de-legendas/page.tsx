@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
+import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd, softwareAppJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { AiToolForm } from '@/components/tools/AiToolForm';
 import { RelatedTools } from '@/components/RelatedTools';
@@ -39,6 +39,7 @@ export default function GeradorDeLegendas() {
         { name: 'Gerador de Legendas', path: '/gerador-de-legendas' },
       ])} />
       <JsonLd data={faqJsonLd(faqs)} />
+      <JsonLd data={softwareAppJsonLd({ name: 'Gerador de Legendas para Instagram', description: 'Gere legendas virais para posts e Reels do Instagram com IA. 100% grátis.', url: 'https://fontesig.com/gerador-de-legendas' })} />
 
       <section className="border-b border-[var(--border)] bg-[var(--card)] py-10">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
@@ -97,6 +98,15 @@ export default function GeradorDeLegendas() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-8">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
+            O Instagram recomenda criar legendas autênticas e envolventes. Saiba mais no{' '}
+            <a href="https://business.instagram.com/blog" target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] hover:underline">Blog Oficial do Instagram para Empresas</a>.
+          </p>
         </div>
       </section>
 

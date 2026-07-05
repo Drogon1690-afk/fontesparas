@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, softwareAppJsonLd } from '@/lib/seo';
 import { NicknameGenerator } from '@/components/tools/NicknameGenerator';
 import { JsonLd } from '@/components/JsonLd';
 import { RelatedTools } from '@/components/RelatedTools';
@@ -7,7 +7,7 @@ import { ShareBar } from '@/components/ShareBar';
 import Link from 'next/link';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Gerador de Apelidos ✨ Apelidos Criativos e Divertidos | Fontes IG',
+  title: 'Gerador de Apelidos — Criativos e Divertidos | Fontes IG',
   description:
     'Gere apelidos criativos, fofos, engraçados e estéticos para qualquer nome. Perfeito para Instagram, jogos e WhatsApp. 100% grátis com IA!',
   path: '/gerador-de-apelidos',
@@ -42,6 +42,7 @@ export default function GeradorDeApelidosPage() {
   return (
     <>
       <JsonLd data={schemaFaq} />
+      <JsonLd data={softwareAppJsonLd({ name: 'Gerador de Apelidos', description: 'Gere apelidos criativos, fofos e engraçados para Instagram, jogos e WhatsApp. Grátis.', url: 'https://fontesig.com/gerador-de-apelidos' })} />
 
       <section className="border-b border-[var(--border)] bg-[var(--card)] py-10">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
@@ -89,6 +90,15 @@ export default function GeradorDeApelidosPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-8">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
+            Para entender a diferença entre nome de exibição e username, consulte a{' '}
+            <a href="https://help.instagram.com/583107688369069" target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] hover:underline">Central de Ajuda do Instagram sobre perfis</a>.
+          </p>
         </div>
       </section>
 

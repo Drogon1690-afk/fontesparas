@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
+import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd, softwareAppJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { EmojiPicker } from '@/components/tools/EmojiPicker';
 import { RelatedTools } from '@/components/RelatedTools';
@@ -10,7 +10,7 @@ import { emojiCategories, heartMeanings } from '@/lib/emoji-data';
 const totalEmojis = emojiCategories.reduce((sum, c) => sum + c.emojis.length, 0);
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Emojis para Copiar e Colar ✨ +${totalEmojis} Emojis Grátis | Fontes IG`,
+  title: `Emojis para Copiar e Colar — +${totalEmojis} Grátis | Fontes IG`,
   description: `Copie e cole mais de ${totalEmojis} emojis para Instagram, WhatsApp e TikTok. Carinhas, corações, animais, comida, símbolos aesthetic e combos prontos!`,
   path: '/emojis-para-copiar',
 });
@@ -46,6 +46,7 @@ export default function EmojisPage() {
         { name: 'Emojis para Copiar', path: '/emojis-para-copiar' },
       ])} />
       <JsonLd data={faqJsonLd(faqs)} />
+      <JsonLd data={softwareAppJsonLd({ name: 'Emojis para Copiar e Colar', description: 'Copie e cole emojis para Instagram, WhatsApp e TikTok. Centenas de emojis organizados por categoria.', url: 'https://fontesig.com/emojis-para-copiar' })} />
 
       <section className="border-b border-[var(--border)] bg-[var(--card)] py-10">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -108,6 +109,15 @@ export default function EmojisPage() {
               Dica: menos é mais. Bio com 2 a 4 emojis bem escolhidos costuma ter mais engajamento do que bios cheias de símbolos aleatórios.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="py-8">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
+            Os emojis fazem parte do padrão Unicode. Saiba mais sobre como funcionam no site do{' '}
+            <a href="https://home.unicode.org/" target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] hover:underline">Unicode Consortium</a>.
+          </p>
         </div>
       </section>
 

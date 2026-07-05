@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { buildPageMetadata, faqJsonLd } from '@/lib/seo';
+import { buildPageMetadata, faqJsonLd, softwareAppJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { FontGenerator } from '@/components/tools/FontGenerator';
 import { MostUsed } from '@/components/MostUsed';
@@ -8,9 +8,9 @@ import { siteConfig } from '@/lib/constants';
 import Link from 'next/link';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Gerador de Fontes para Instagram ✨ +900 Letras Diferentes Copiar e Colar | Fontes IG',
+  title: 'Fontes para Instagram — +900 Letras Copiar e Colar | Fontes IG',
   description:
-    'Gerador de fontes para Instagram grátis! +900 letras bonitas para copiar e colar. Transforme sua bio, legendas e comentários com letras cursivas, góticas, estéticas e muito mais. Sem cadastro!',
+    'Gerador de fontes para Instagram grátis com +900 estilos. Letras bonitas, cursivas e estéticas para bio, legendas e comentários. Copie e cole sem cadastro!',
   path: '/',
 });
 
@@ -45,6 +45,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={faqJsonLd(faqs)} />
+      <JsonLd data={softwareAppJsonLd({ name: 'Gerador de Fontes para Instagram', description: 'Gerador gratuito com +900 estilos de fontes para Instagram. Copie e cole letras bonitas na bio, legendas e comentários.', url: 'https://fontesig.com/' })} />
 
       {/* Hero */}
       <section className="hero-gradient border-b border-[var(--border)] py-10 sm:py-14">
@@ -60,9 +61,8 @@ export default function HomePage() {
             Digite seu texto e copie +900 letras bonitas para bio, legendas e comentários.
             Letras cursivas, góticas, estéticas, emojis e muito mais — <strong>copiar e colar</strong> em segundos!
           </p>
-          {/* Keyword-rich subtitle for SEO */}
           <p className="mx-auto mb-6 max-w-xl text-sm text-[var(--fg-faint)]">
-            Fontes para Instagram • Letras diferentes • Letras bonitas • Bio bonita • Gerador de letras grátis
+            Funciona no Instagram, TikTok, WhatsApp e qualquer rede social — sem app, sem cadastro.
           </p>
         </div>
       </section>
@@ -200,6 +200,15 @@ export default function HomePage() {
             Todas as nossas ferramentas são <strong className="text-[var(--fg)]">100% gratuitas</strong>, funcionam
             direto no navegador, sem necessidade de cadastro, e são atualizadas regularmente com novos estilos e
             recursos com base no feedback da nossa comunidade.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-8">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
+            As fontes estilizadas usam o padrão Unicode. Saiba mais sobre como funciona no site oficial do{' '}
+            <a href="https://home.unicode.org/" target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] hover:underline">Unicode Consortium</a>.
           </p>
         </div>
       </section>

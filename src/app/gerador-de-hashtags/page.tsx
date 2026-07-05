@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
+import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd, softwareAppJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { HashtagGenerator } from '@/components/tools/HashtagGenerator';
 import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Gerador de Hashtags para Instagram ✨ Hashtags Grátis por Nicho | Fontes IG',
+  title: 'Gerador de Hashtags para Instagram — Grátis | Fontes IG',
   description: 'Gere hashtags para Instagram por nicho: moda, fitness, viagem, comida e mais. Aumente o alcance e engajamento das suas postagens. 100% grátis!',
   path: '/gerador-de-hashtags',
 });
@@ -39,6 +39,7 @@ export default function HashtagsPage() {
         { name: 'Gerador de Hashtags', path: '/gerador-de-hashtags' },
       ])} />
       <JsonLd data={faqJsonLd(faqs)} />
+      <JsonLd data={softwareAppJsonLd({ name: 'Gerador de Hashtags para Instagram', description: 'Gere hashtags por nicho para aumentar o alcance no Instagram. Grátis.', url: 'https://fontesig.com/gerador-de-hashtags' })} />
 
       <section className="border-b border-[var(--border)] bg-[var(--card)] py-10">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
@@ -80,6 +81,15 @@ export default function HashtagsPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-8">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
+            O Instagram publicou diretrizes sobre o uso de hashtags. Consulte o{' '}
+            <a href="https://about.instagram.com/blog/announcements/instagram-ranking-explained" target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] hover:underline">guia oficial sobre o algoritmo do Instagram</a>.
+          </p>
         </div>
       </section>
 

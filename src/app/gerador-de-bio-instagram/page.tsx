@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
+import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd, softwareAppJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { AiToolForm } from '@/components/tools/AiToolForm';
 import { RelatedTools } from '@/components/RelatedTools';
@@ -39,6 +39,7 @@ export default function GeradorDeBioPage() {
         { name: 'Gerador de Bio Instagram', path: '/gerador-de-bio-instagram' },
       ])} />
       <JsonLd data={faqJsonLd(faqs)} />
+      <JsonLd data={softwareAppJsonLd({ name: 'Gerador de Bio para Instagram', description: 'Crie bios criativas para o Instagram com inteligência artificial. Grátis e sem cadastro.', url: 'https://fontesig.com/gerador-de-bio-instagram' })} />
 
       <section className="border-b border-[var(--border)] bg-[var(--card)] py-10">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
@@ -97,6 +98,15 @@ export default function GeradorDeBioPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-8">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
+            Para dicas oficiais sobre como otimizar seu perfil, consulte o{' '}
+            <a href="https://help.instagram.com/370452623149242" target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] hover:underline">Centro de Ajuda do Instagram</a>.
+          </p>
         </div>
       </section>
 

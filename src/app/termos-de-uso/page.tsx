@@ -86,6 +86,10 @@ export default function TermosPage() {
           <p>
             Dúvidas sobre estes termos podem ser enviadas pela nossa{' '}
             <Link href="/contato" className="text-[var(--color-accent)] hover:underline">página de contato</Link>.
+            Consulte também nossa{' '}
+            <Link href="/politica-de-privacidade" className="text-[var(--color-accent)] hover:underline">Política de Privacidade</Link>{' '}
+            e a página{' '}
+            <Link href="/sobre" className="text-[var(--color-accent)] hover:underline">Sobre Nós</Link>.
           </p>
         </div>
       </section>

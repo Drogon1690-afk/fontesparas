@@ -82,6 +82,14 @@ export default function PrivacidadePage() {
             Esta política pode ser atualizada periodicamente. Recomendamos revisitar esta página de tempos em tempos
             para se manter informado sobre eventuais mudanças.
           </p>
+
+          <p className="mt-6 text-sm">
+            Consulte também nossos{' '}
+            <Link href="/termos-de-uso" className="text-[var(--color-accent)] hover:underline">Termos de Uso</Link>{' '}
+            e a página{' '}
+            <Link href="/sobre" className="text-[var(--color-accent)] hover:underline">Sobre Nós</Link>{' '}
+            para conhecer melhor a plataforma.
+          </p>
         </div>
       </section>
     </>

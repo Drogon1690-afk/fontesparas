@@ -12,14 +12,6 @@ const toolLinks = [
   { href: '/gerador-de-hashtags', label: '🏷️ Gerador de Hashtags' },
 ];
 
-const popularLinks = [
-  'Fontes Cursivas',
-  'Fontes Negrito',
-  'Fontes Estéticas',
-  'Fontes Góticas',
-  'Fontes para Bio',
-];
-
 const infoLinks = [
   { href: '/', label: 'Home' },
   { href: '/sobre', label: 'Sobre Nós' },
@@ -59,12 +51,18 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold text-sm text-[var(--fg)] mb-3 uppercase tracking-wider">Fontes Populares</h3>
+            <h3 className="font-semibold text-sm text-[var(--fg)] mb-3 uppercase tracking-wider">Conteúdo</h3>
             <ul className="space-y-2">
-              {popularLinks.map(cat => (
-                <li key={cat}>
-                  <Link href="/" className="text-sm text-[var(--fg-muted)] hover:text-[var(--color-accent)] transition-colors">
-                    {cat}
+              {[
+                { href: '/artigos/fontes-para-instagram', label: 'Guia de Fontes' },
+                { href: '/artigos/bio-para-instagram', label: 'Guia de Bio' },
+                { href: '/artigos/legendas-para-instagram', label: 'Guia de Legendas' },
+                { href: '/artigos/nomes-para-instagram', label: 'Guia de Nomes' },
+                { href: '/artigos/hashtags-para-instagram', label: 'Guia de Hashtags' },
+              ].map(item => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-sm text-[var(--fg-muted)] hover:text-[var(--color-accent)] transition-colors">
+                    {item.label}
                   </Link>
                 </li>
               ))}

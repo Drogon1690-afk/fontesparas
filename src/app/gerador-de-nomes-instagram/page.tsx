@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
+import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd, softwareAppJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { AiToolForm } from '@/components/tools/AiToolForm';
 import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Gerador de Nomes para Instagram — Nomes Únicos e Estilosos | Fontes IG',
+  title: 'Gerador de Nomes para Instagram — Nomes Únicos | Fontes IG',
   description:
     'Gere nomes únicos e criativos para o Instagram com IA. Encontre o nome perfeito para o seu perfil com estilos aesthetic, profissional, engraçado e mais!',
   path: '/gerador-de-nomes-instagram',
@@ -39,6 +39,7 @@ export default function GeradorDeNomesPage() {
         { name: 'Gerador de Nomes Instagram', path: '/gerador-de-nomes-instagram' },
       ])} />
       <JsonLd data={faqJsonLd(faqs)} />
+      <JsonLd data={softwareAppJsonLd({ name: 'Gerador de Nomes para Instagram', description: 'Gere nomes únicos e criativos para o Instagram com IA. Grátis e sem cadastro.', url: 'https://fontesig.com/gerador-de-nomes-instagram' })} />
 
       <section className="border-b border-[var(--border)] bg-[var(--card)] py-10">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
@@ -96,6 +97,15 @@ export default function GeradorDeNomesPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-8">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
+            Confira as diretrizes oficiais sobre nomes de usuário nas{' '}
+            <a href="https://help.instagram.com/225430580847009" target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] hover:underline">Diretrizes da Comunidade do Instagram</a>.
+          </p>
         </div>
       </section>
 
