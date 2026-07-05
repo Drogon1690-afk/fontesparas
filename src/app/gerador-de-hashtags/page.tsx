@@ -5,6 +5,8 @@ import { JsonLd } from '@/components/JsonLd';
 import { HashtagGenerator } from '@/components/tools/HashtagGenerator';
 import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
+import { ArticleContent } from '@/components/ArticleContent';
+import hashtagsContent from '@/content/hashtags';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Gerador de Hashtags para Instagram — Grátis | Fontes IG',
@@ -84,14 +86,7 @@ export default function HashtagsPage() {
         </div>
       </section>
 
-      <section className="py-8">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
-            O Instagram publicou diretrizes sobre o uso de hashtags. Consulte o{' '}
-            <a href="https://about.instagram.com/blog/announcements/instagram-ranking-explained" target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] hover:underline">guia oficial sobre o algoritmo do Instagram</a>.
-          </p>
-        </div>
-      </section>
+      <ArticleContent html={hashtagsContent} />
 
       <section className="py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">

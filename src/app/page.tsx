@@ -4,6 +4,8 @@ import { JsonLd } from '@/components/JsonLd';
 import { FontGenerator } from '@/components/tools/FontGenerator';
 import { MostUsed } from '@/components/MostUsed';
 import { ShareBar } from '@/components/ShareBar';
+import { ArticleContent } from '@/components/ArticleContent';
+import fontesContent from '@/content/fontes';
 import { siteConfig } from '@/lib/constants';
 import Link from 'next/link';
 
@@ -159,59 +161,8 @@ export default function HomePage() {
 
       <MostUsed />
 
-      {/* Long-form informational content with interlinking */}
-      <section className="py-12">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 prose prose-sm max-w-none text-[var(--fg-muted)] space-y-4">
-          <h2 className="text-2xl font-bold text-[var(--fg)]">
-            Tudo Sobre Fontes para Instagram: Guia Completo
-          </h2>
-          <p>
-            As <strong className="text-[var(--fg)]">fontes para Instagram</strong> se tornaram indispensáveis para quem
-            quer se destacar no feed. Como o Instagram não oferece uma opção nativa para mudar a fonte da bio ou das
-            legendas, ferramentas como o {siteConfig.name} usam caracteres <strong className="text-[var(--fg)]">Unicode</strong> —
-            símbolos especiais que se parecem com letras estilizadas, mas que na verdade são caracteres de texto padrão
-            aceitos por qualquer dispositivo. É por isso que você consegue copiar uma fonte cursiva ou gótica e colar
-            direto na sua bio, sem precisar instalar nenhum aplicativo.
-          </p>
-          <p>
-            Uma bio bem escrita combina <strong className="text-[var(--fg)]">letras diferentes</strong> com uma
-            mensagem clara sobre quem você é. Se você não sabe por onde começar, experimente o nosso{' '}
-            <Link href="/gerador-de-bio-instagram" className="text-[var(--color-accent)] hover:underline">Gerador de Bio com IA</Link>{' '}
-            para criar frases únicas, e depois aplique uma das <strong className="text-[var(--fg)]">fontes estéticas</strong>{' '}
-            geradas aqui em cima para deixar tudo ainda mais bonito.
-          </p>
-          <p>
-            Além da bio, as fontes diferentes funcionam muito bem em legendas de posts e Reels. Combine com o nosso{' '}
-            <Link href="/gerador-de-legendas" className="text-[var(--color-accent)] hover:underline">Gerador de Legendas com IA</Link>{' '}
-            para criar textos virais, adicione um toque especial com{' '}
-            <Link href="/emojis-para-copiar" className="text-[var(--color-accent)] hover:underline">emojis para copiar e colar</Link>{' '}
-            e finalize com hashtags relevantes usando nosso{' '}
-            <Link href="/gerador-de-hashtags" className="text-[var(--color-accent)] hover:underline">Gerador de Hashtags</Link>{' '}
-            para aumentar o alcance da publicação.
-          </p>
-          <p>
-            Está criando um perfil novo e precisa de um nome de usuário criativo? Nosso{' '}
-            <Link href="/gerador-de-nomes-instagram" className="text-[var(--color-accent)] hover:underline">Gerador de Nomes para Instagram</Link>{' '}
-            sugere opções únicas baseadas no seu nicho, e o{' '}
-            <Link href="/gerador-de-apelidos" className="text-[var(--color-accent)] hover:underline">Gerador de Apelidos</Link>{' '}
-            ajuda a encontrar o apelido perfeito para amigos, grupos ou para a bio.
-          </p>
-          <p>
-            Todas as nossas ferramentas são <strong className="text-[var(--fg)]">100% gratuitas</strong>, funcionam
-            direto no navegador, sem necessidade de cadastro, e são atualizadas regularmente com novos estilos e
-            recursos com base no feedback da nossa comunidade.
-          </p>
-        </div>
-      </section>
-
-      <section className="py-8">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
-            As fontes estilizadas usam o padrão Unicode. Saiba mais sobre como funciona no site oficial do{' '}
-            <a href="https://home.unicode.org/" target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] hover:underline">Unicode Consortium</a>.
-          </p>
-        </div>
-      </section>
+      {/* Long-form SEO article content */}
+      <ArticleContent html={fontesContent} />
 
       {/* FAQ */}
       <section className="py-12">

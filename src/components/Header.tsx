@@ -17,7 +17,6 @@ const navLinks = [
 ];
 
 const moreLinks = [
-  { href: '/artigos', label: 'Artigos' },
   { href: '/sobre', label: 'Sobre Nós' },
   { href: '/contato', label: 'Contato' },
   { href: '/politica-de-privacidade', label: 'Política de Privacidade' },

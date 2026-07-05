@@ -4,6 +4,8 @@ import { NicknameGenerator } from '@/components/tools/NicknameGenerator';
 import { JsonLd } from '@/components/JsonLd';
 import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
+import { ArticleContent } from '@/components/ArticleContent';
+import apelidosContent from '@/content/apelidos';
 import Link from 'next/link';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -93,14 +95,7 @@ export default function GeradorDeApelidosPage() {
         </div>
       </section>
 
-      <section className="py-8">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
-            Para entender a diferença entre nome de exibição e username, consulte a{' '}
-            <a href="https://help.instagram.com/583107688369069" target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] hover:underline">Central de Ajuda do Instagram sobre perfis</a>.
-          </p>
-        </div>
-      </section>
+      <ArticleContent html={apelidosContent} />
 
       <section className="py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">

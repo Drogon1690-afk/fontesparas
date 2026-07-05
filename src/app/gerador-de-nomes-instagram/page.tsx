@@ -5,6 +5,8 @@ import { JsonLd } from '@/components/JsonLd';
 import { AiToolForm } from '@/components/tools/AiToolForm';
 import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
+import { ArticleContent } from '@/components/ArticleContent';
+import nomesContent from '@/content/nomes';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Gerador de Nomes para Instagram — Nomes Únicos | Fontes IG',
@@ -100,14 +102,7 @@ export default function GeradorDeNomesPage() {
         </div>
       </section>
 
-      <section className="py-8">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
-            Confira as diretrizes oficiais sobre nomes de usuário nas{' '}
-            <a href="https://help.instagram.com/225430580847009" target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] hover:underline">Diretrizes da Comunidade do Instagram</a>.
-          </p>
-        </div>
-      </section>
+      <ArticleContent html={nomesContent} />
 
       <section className="py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">

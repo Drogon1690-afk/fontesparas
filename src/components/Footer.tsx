@@ -18,7 +18,6 @@ const infoLinks = [
   { href: '/contato', label: 'Contato' },
   { href: '/politica-de-privacidade', label: 'Política de Privacidade' },
   { href: '/termos-de-uso', label: 'Termos de Uso' },
-  { href: '/artigos', label: 'Artigos' },
 ];
 
 export function Footer() {
@@ -54,11 +53,11 @@ export function Footer() {
             <h3 className="font-semibold text-sm text-[var(--fg)] mb-3 uppercase tracking-wider">Conteúdo</h3>
             <ul className="space-y-2">
               {[
-                { href: '/artigos/fontes-para-instagram', label: 'Guia de Fontes' },
-                { href: '/artigos/bio-para-instagram', label: 'Guia de Bio' },
-                { href: '/artigos/legendas-para-instagram', label: 'Guia de Legendas' },
-                { href: '/artigos/nomes-para-instagram', label: 'Guia de Nomes' },
-                { href: '/artigos/hashtags-para-instagram', label: 'Guia de Hashtags' },
+                { href: '/', label: 'Guia de Fontes' },
+                { href: '/gerador-de-bio-instagram', label: 'Guia de Bio' },
+                { href: '/gerador-de-legendas', label: 'Guia de Legendas' },
+                { href: '/gerador-de-nomes-instagram', label: 'Guia de Nomes' },
+                { href: '/gerador-de-hashtags', label: 'Guia de Hashtags' },
               ].map(item => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-sm text-[var(--fg-muted)] hover:text-[var(--color-accent)] transition-colors">

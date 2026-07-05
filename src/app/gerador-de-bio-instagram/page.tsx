@@ -5,6 +5,8 @@ import { JsonLd } from '@/components/JsonLd';
 import { AiToolForm } from '@/components/tools/AiToolForm';
 import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
+import { ArticleContent } from '@/components/ArticleContent';
+import bioContent from '@/content/bio';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Gerador de Bio para Instagram com IA | Fontes IG',
@@ -101,14 +103,7 @@ export default function GeradorDeBioPage() {
         </div>
       </section>
 
-      <section className="py-8">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
-            Para dicas oficiais sobre como otimizar seu perfil, consulte o{' '}
-            <a href="https://help.instagram.com/370452623149242" target="_blank" rel="noopener noreferrer" className="text-[var(--color-accent)] hover:underline">Centro de Ajuda do Instagram</a>.
-          </p>
-        </div>
-      </section>
+      <ArticleContent html={bioContent} />
 
       <section className="py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
