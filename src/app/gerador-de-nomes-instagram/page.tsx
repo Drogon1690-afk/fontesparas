@@ -6,7 +6,7 @@ import { AiToolForm } from '@/components/tools/AiToolForm';
 import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
 import { ArticleContent } from '@/components/ArticleContent';
-import nomesContent from '@/content/nomes';
+import nomesContent, { faqs } from '@/content/nomes';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Gerador de Nomes para Instagram — Nomes Únicos | Fontes IG',
@@ -15,23 +15,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/gerador-de-nomes-instagram',
 });
 
-const faqs = [
-  {
-    question: 'Como escolher um bom nome para o Instagram?',
-    answer:
-      'Um bom nome deve ser fácil de lembrar, relacionado ao seu nicho e disponível. Nossa IA gera opções criativas baseadas nas suas preferências.',
-  },
-  {
-    question: 'Os nomes gerados são únicos?',
-    answer:
-      'Nossa IA cria combinações criativas e únicas. Após copiar, verifique a disponibilidade diretamente no Instagram antes de usar.',
-  },
-  {
-    question: 'Posso usar os nomes em outras redes sociais?',
-    answer:
-      'Sim! Os nomes gerados funcionam para Instagram, TikTok, YouTube, Twitter, Pinterest e qualquer outra rede social.',
-  },
-];
 
 export default function GeradorDeNomesPage() {
   return (

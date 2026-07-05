@@ -5,7 +5,7 @@ import { FontGenerator } from '@/components/tools/FontGenerator';
 import { MostUsed } from '@/components/MostUsed';
 import { ShareBar } from '@/components/ShareBar';
 import { ArticleContent } from '@/components/ArticleContent';
-import fontesContent from '@/content/fontes';
+import fontesContent, { faqs } from '@/content/fontes';
 import { siteConfig } from '@/lib/constants';
 import Link from 'next/link';
 
@@ -16,32 +16,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/',
 });
 
-const faqs = [
-  {
-    question: 'Como usar o gerador de fontes para Instagram?',
-    answer: 'Digite seu texto no campo acima, escolha o estilo que preferir e clique em "Copiar". Depois cole direto no Instagram, TikTok, WhatsApp ou onde quiser.',
-  },
-  {
-    question: 'As fontes funcionam no Instagram?',
-    answer: 'Sim! Usamos caracteres Unicode especiais que funcionam em qualquer plataforma que aceite texto: Instagram, TikTok, WhatsApp, Twitter, bio, legendas e comentários.',
-  },
-  {
-    question: 'Preciso baixar algum aplicativo ou fazer cadastro?',
-    answer: 'Não! O Fontes IG é 100% gratuito e funciona direto no navegador. Sem app, sem cadastro, sem limite de uso.',
-  },
-  {
-    question: 'Quantos estilos de fonte estão disponíveis?',
-    answer: 'Mais de 900 estilos únicos: cursivas, góticas, negrito, itálico, estético, bubble, emoji, fancy, vaporwave, y2k, aesthetic e muito mais. Novos estilos são adicionados regularmente.',
-  },
-  {
-    question: 'Posso usar as fontes na bio do Instagram?',
-    answer: 'Sim! Nossas fontes funcionam perfeitamente na bio, no nome de usuário, nas legendas, comentários e stories do Instagram.',
-  },
-  {
-    question: 'Por que as letras aparecem diferentes no Instagram?',
-    answer: 'Usamos caracteres do alfabeto Unicode (letras matemáticas especiais) que qualquer dispositivo pode exibir, por isso parecem fontes diferentes mas são na verdade caracteres de texto comuns.',
-  },
-];
 
 export default function HomePage() {
   return (

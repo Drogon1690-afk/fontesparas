@@ -6,7 +6,7 @@ import { AiToolForm } from '@/components/tools/AiToolForm';
 import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
 import { ArticleContent } from '@/components/ArticleContent';
-import bioContent from '@/content/bio';
+import bioContent, { faqs } from '@/content/bio';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Gerador de Bio para Instagram com IA | Fontes IG',
@@ -15,23 +15,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/gerador-de-bio-instagram',
 });
 
-const faqs = [
-  {
-    question: 'Como funciona o gerador de bio com IA?',
-    answer:
-      'Você digita palavras-chave sobre você ou seu perfil, escolhe o tom desejado e nossa IA gera múltiplas opções de bio personalizadas. É rápido e grátis!',
-  },
-  {
-    question: 'Quantas bios são geradas por vez?',
-    answer:
-      'Geramos 5 opções de bio diferentes a cada solicitação, para você ter variedade e escolher a que mais combina com seu perfil.',
-  },
-  {
-    question: 'Posso usar as bios geradas diretamente no Instagram?',
-    answer:
-      'Sim! Basta copiar a bio e colar no seu perfil do Instagram. Você também pode combinar com as fontes especiais do nosso Gerador de Fontes.',
-  },
-];
 
 export default function GeradorDeBioPage() {
   return (

@@ -6,7 +6,7 @@ import { HashtagGenerator } from '@/components/tools/HashtagGenerator';
 import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
 import { ArticleContent } from '@/components/ArticleContent';
-import hashtagsContent from '@/content/hashtags';
+import hashtagsContent, { faqs } from '@/content/hashtags';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Gerador de Hashtags para Instagram — Grátis | Fontes IG',
@@ -14,24 +14,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/gerador-de-hashtags',
 });
 
-const faqs = [
-  {
-    question: 'Quantas hashtags posso usar no Instagram?',
-    answer: 'O Instagram permite até 30 hashtags por post. Recomendamos usar entre 5 e 15 hashtags relevantes para melhor engajamento.',
-  },
-  {
-    question: 'Como escolher as melhores hashtags para o meu post?',
-    answer: 'Escolha hashtags relacionadas ao nicho do seu conteúdo e misture hashtags populares com outras mais específicas para alcançar públicos diferentes.',
-  },
-  {
-    question: 'Hashtags realmente aumentam o alcance?',
-    answer: 'Sim! Hashtags ajudam o Instagram a categorizar seu conteúdo e mostrá-lo para pessoas interessadas no mesmo assunto, aumentando alcance e engajamento.',
-  },
-  {
-    question: 'Posso combinar várias categorias de hashtags?',
-    answer: 'Sim! Selecione mais de um nicho ao mesmo tempo para gerar uma lista mais completa e variada de hashtags para o seu post.',
-  },
-];
 
 export default function HashtagsPage() {
   return (

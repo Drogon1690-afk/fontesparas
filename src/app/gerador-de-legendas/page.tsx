@@ -6,7 +6,7 @@ import { AiToolForm } from '@/components/tools/AiToolForm';
 import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
 import { ArticleContent } from '@/components/ArticleContent';
-import legendasContent from '@/content/legendas';
+import legendasContent, { faqs } from '@/content/legendas';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Gerador de Legendas para Instagram com IA | Fontes IG',
@@ -15,23 +15,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/gerador-de-legendas',
 });
 
-const faqs = [
-  {
-    question: 'Como criar legendas virais para o Instagram?',
-    answer:
-      'Nossa IA analisa o tema que você fornece e cria legendas otimizadas para engajamento. Escolha o tom "Viral" para legendas mais impactantes.',
-  },
-  {
-    question: 'Posso usar as legendas para Reels e Stories também?',
-    answer:
-      'Sim! As legendas geradas funcionam para posts do feed, Reels, Stories e até YouTube Shorts e TikTok.',
-  },
-  {
-    question: 'As legendas incluem hashtags?',
-    answer:
-      'Dependendo do tom escolhido, a IA pode incluir hashtags sugeridas. Você sempre pode editar o texto antes de publicar.',
-  },
-];
 
 export default function GeradorDeLegendas() {
   return (

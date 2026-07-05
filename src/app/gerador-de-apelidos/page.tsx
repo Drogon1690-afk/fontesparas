@@ -5,7 +5,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { RelatedTools } from '@/components/RelatedTools';
 import { ShareBar } from '@/components/ShareBar';
 import { ArticleContent } from '@/components/ArticleContent';
-import apelidosContent from '@/content/apelidos';
+import apelidosContent, { faqs } from '@/content/apelidos';
 import Link from 'next/link';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -15,20 +15,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/gerador-de-apelidos',
 });
 
-const faqs = [
-  {
-    question: 'Como funciona o gerador de apelidos?',
-    answer: 'Digite um nome e escolha o estilo desejado (fofo, engraçado, estético, gamer, romântico ou curto). A IA gera apelidos únicos e criativos baseados no nome inserido.',
-  },
-  {
-    question: 'Posso usar os apelidos no Instagram?',
-    answer: 'Sim! Os apelidos são perfeitos para Instagram, WhatsApp, grupos de amigos, nomes de perfil e muito mais.',
-  },
-  {
-    question: 'O gerador é gratuito?',
-    answer: 'Sim, completamente gratuito! Sem cadastro e sem limites de uso.',
-  },
-];
 
 export default function GeradorDeApelidosPage() {
   const schemaFaq = {
