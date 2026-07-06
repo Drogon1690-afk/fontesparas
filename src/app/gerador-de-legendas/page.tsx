@@ -59,6 +59,10 @@ export default function GeradorDeLegendas() {
               { value: 'business', label: 'Negócios', emoji: '💼' },
               { value: 'funny', label: 'Engraçado', emoji: '😂' },
               { value: 'inspirational', label: 'Inspirador', emoji: '💪' },
+              { value: 'reflexiva', label: 'Reflexiva', emoji: '🌙' },
+              { value: 'gratidao', label: 'Gratidão', emoji: '🙏' },
+              { value: 'travel', label: 'Viagem', emoji: '✈️' },
+              { value: 'fitness', label: 'Fitness', emoji: '🏋️' },
             ]}
             outputLabel="Legendas geradas"
             submitLabel="Gerar Legendas com IA"

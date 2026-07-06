@@ -59,6 +59,10 @@ export default function GeradorDeBioPage() {
               { value: 'viral', label: 'Viral', emoji: '🔥' },
               { value: 'romantic', label: 'Romântica', emoji: '❤️' },
               { value: 'motivational', label: 'Motivacional', emoji: '💪' },
+              { value: 'minimalist', label: 'Minimalista', emoji: '◽' },
+              { value: 'gamer', label: 'Gamer', emoji: '🎮' },
+              { value: 'fitness', label: 'Fitness', emoji: '🏋️' },
+              { value: 'business', label: 'Empreendedora', emoji: '📈' },
             ]}
             outputLabel="Bios geradas"
             submitLabel="Gerar Bios com IA"

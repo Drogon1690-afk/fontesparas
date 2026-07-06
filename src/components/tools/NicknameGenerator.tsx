@@ -9,6 +9,10 @@ const STYLES = [
   { value: 'gaming', label: '🎮 Gamer' },
   { value: 'romantic', label: '❤️ Romântico' },
   { value: 'short', label: '⚡ Curto' },
+  { value: 'cool', label: '🔥 Estiloso' },
+  { value: 'nerd', label: '🤓 Nerd' },
+  { value: 'zoeira', label: '😜 Zoeira' },
+  { value: 'forte', label: '💪 Forte' },
 ];
 
 export function NicknameGenerator() {

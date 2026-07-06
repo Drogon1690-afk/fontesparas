@@ -11,31 +11,57 @@ function generateFallbackNames(keywords: string, tone: string): string[] {
   const templates: Record<string, string[]> = {
     aesthetic: [
       `${main}.aesthetic`, `the.${main}.diary`, `${main}__vibes`,
-      `soft.${main}.world`, `${main}.aesthetic.br`,
+      `soft.${main}.world`, `${main}.aesthetic.br`, `${main}.mood`,
+      `dear.${main}`, `${main}.and.stars`,
     ],
     professional: [
       `${main}.oficial`, `${main}.pro`, `${main}${sub}`,
-      `com.${main}`, `${main}.expert`,
+      `com.${main}`, `${main}.expert`, `${main}.digital`,
+      `${main}.consultoria`, `sou.${main}`,
     ],
     funny: [
       `${main}.sem.vergonha`, `o.verdadeiro.${main}`, `${main}.e.pronto`,
-      `nao.sou.o.${main}`, `${main}.humor`,
+      `nao.sou.o.${main}`, `${main}.humor`, `${main}.raiz`,
+      `quase.${main}`, `${main}.do.role`,
     ],
     short: [
       `_${main}_`, `${main}.br`, `${main}__`,
-      `${main}${sub.slice(0, 3)}`, `${main.slice(0, 6)}`,
+      `${main}${sub.slice(0, 3)}`, `${main.slice(0, 6)}`, `${main}.x`,
+      `${main}oo`, `${main}._`,
     ],
     unique: [
       `${main}.universe`, `${main}_xox`, `the${main}story`,
-      `${main}.wonderland`, `${main}realm`,
+      `${main}.wonderland`, `${main}realm`, `${main}.exe`,
+      `${main}.lab`, `${main}verse`,
     ],
     branded: [
       `${main}brand`, `${main}.studio`, `${main}co`,
-      `${main}.creative`, `${main}hq`,
+      `${main}.creative`, `${main}hq`, `${main}.agency`,
+      `use.${main}`, `${main}.store`,
+    ],
+    gamer: [
+      `${main}.gg`, `xX${main}Xx`, `${main}pvp`,
+      `${main}.plays`, `${main}zin`, `l${main}l`,
+      `${main}.tv`, `${main}noscope`,
+    ],
+    cute: [
+      `${main}.fofa`, `mini.${main}`, `${main}.love`,
+      `${main}zinha`, `docinho.${main}`, `${main}.baby`,
+      `princesa.${main}`, `${main}.bunny`,
+    ],
+    dark: [
+      `${main}.dark`, `lost.${main}`, `${main}.noir`,
+      `${main}.shadow`, `void.${main}`, `${main}.after.dark`,
+      `${main}xnight`, `${main}.raven`,
+    ],
+    nature: [
+      `${main}.nature`, `${main}.wild`, `wild.${main}`,
+      `${main}.bloom`, `${main}.earth`, `${main}.ocean`,
+      `${main}.forest`, `${main}.sunset`,
     ],
   };
 
-  return (templates[tone] ?? templates.aesthetic).slice(0, 5);
+  return (templates[tone] ?? templates.aesthetic).slice(0, 8);
 }
 
 async function generateWithGroq(keywords: string, tone: string): Promise<string[]> {
@@ -46,10 +72,14 @@ async function generateWithGroq(keywords: string, tone: string): Promise<string[
     short: 'curtos (máximo 15 caracteres) e fáceis de lembrar',
     unique: 'únicos, criativos e que se destaquem',
     branded: 'voltados para marca ou negócio, profissionais',
+    gamer: 'estilo gamer, com referências a jogos e gírias geek',
+    cute: 'fofos, delicados e carinhosos',
+    dark: 'sombrios, misteriosos e com pegada dark/alternativa',
+    nature: 'inspirados na natureza, com elementos como oceano, floresta e pôr do sol',
   };
 
   const text = await groqChat(
-    `Sugira 10 nomes de usuário para Instagram baseados em: "${keywords}"
+    `Sugira 12 nomes de usuário para Instagram baseados em: "${keywords}"
 
 Estilo desejado: ${toneDescs[tone] ?? toneDescs.unique}
 
@@ -58,10 +88,11 @@ Regras:
 - Máximo 30 caracteres cada
 - Use apenas minúsculas
 - Seja criativo e evite nomes genéricos
+- Varie os padrões (com pontos, underscores, prefixos e sufixos diferentes)
 - NÃO numere os nomes
 - Um nome por linha
 
-Retorne APENAS os 10 nomes, um por linha.`,
+Retorne APENAS os 12 nomes, um por linha.`,
     'Você é um especialista em branding e criação de identidade digital para Instagram.'
   );
 
@@ -69,7 +100,7 @@ Retorne APENAS os 10 nomes, um por linha.`,
     .split('\n')
     .map((n: string) => n.trim().replace(/^[-•*]\s*/, ''))
     .filter((n: string) => n.length > 0 && n.length <= 30)
-    .slice(0, 10);
+    .slice(0, 12);
 
   if (names.length < 1) throw new Error('Empty response');
   return names;

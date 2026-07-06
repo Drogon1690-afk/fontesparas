@@ -59,6 +59,10 @@ export default function GeradorDeNomesPage() {
               { value: 'short', label: 'Curto', emoji: '⚡' },
               { value: 'unique', label: 'Único', emoji: '🦋' },
               { value: 'branded', label: 'Marca', emoji: '🏷️' },
+              { value: 'gamer', label: 'Gamer', emoji: '🎮' },
+              { value: 'cute', label: 'Fofo', emoji: '🌸' },
+              { value: 'dark', label: 'Dark', emoji: '🖤' },
+              { value: 'nature', label: 'Natureza', emoji: '🌿' },
             ]}
             outputLabel="Nomes sugeridos"
             submitLabel="Gerar Nomes com IA"

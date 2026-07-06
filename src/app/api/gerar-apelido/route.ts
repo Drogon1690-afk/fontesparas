@@ -11,32 +11,49 @@ function generateFallbackNicknames(name: string, style: string): string[] {
 
   const templates: Record<string, string[]> = {
     cute: [
-      `${first}inha`, `${first}zinha`, `baby ${first}`,
-      `${first} 🌸`, `linda ${first}`, `doce ${first}`,
+      `${first}inha`, `${first}zinha`, `baby ${first}`, `${first} 🌸`,
+      `linda ${first}`, `doce ${first}`, `${first} fofis`, `nenê ${first}`,
     ],
     funny: [
-      `O Lendário ${first}`, `${first} de Verdade`, `${first} Master`,
-      `${first} 🤡`, `Senhor ${first}`, `${first} o Grande`,
+      `O Lendário ${first}`, `${first} de Verdade`, `${first} Master`, `${first} 🤡`,
+      `Senhor ${first}`, `${first} o Grande`, `${first} da Zoeira`, `Doutor ${first}`,
     ],
     aesthetic: [
-      `𝓜𝓮𝓾 ${first}`, `✨${first}✨`, `${first} vibes`,
-      `𝑀𝑒𝑢 ${first}`, `• ${first} •`, `꧁${first}꧂`,
+      `𝓜𝓮𝓾 ${first}`, `✨${first}✨`, `${first} vibes`, `𝑀𝑒𝑢 ${first}`,
+      `• ${first} •`, `꧁${first}꧂`, `☁️ ${first}`, `${first} ⋆`,
     ],
     gaming: [
-      `${first}XD`, `${first}_gamer`, `l${first}l`,
-      `${first}Pro`, `xX${first}Xx`, `${first}PvP`,
+      `${first}XD`, `${first}_gamer`, `l${first}l`, `${first}Pro`,
+      `xX${first}Xx`, `${first}PvP`, `${first}GG`, `${first}Noob`,
     ],
     romantic: [
-      `Meu ${first} ❤️`, `${first} do meu coração`, `Amor ${first}`,
-      `💕 ${first}`, `${first} 🌹`, `${first} da minha vida`,
+      `Meu ${first} ❤️`, `${first} do meu coração`, `Amor ${first}`, `💕 ${first}`,
+      `${first} 🌹`, `${first} da minha vida`, `Bem ${first}`, `${first} amado`,
     ],
     short: [
       `${first.slice(0, 3)}`, `${first[0]}${last[0] ?? ''}`, `${n.slice(0, 5)}`,
       `${first.slice(0, 4)}z`, `${first[0]}${first.slice(-2)}`, `${n.slice(0, 3)}${n.length}`,
+      `${first.slice(0, 2)}zin`, `${first[0]}zi`,
+    ],
+    cool: [
+      `${first} Style`, `King ${first}`, `${first} 🔥`, `Mr. ${first}`,
+      `${first} Prime`, `${first} Elite`, `${first} Vibes`, `${first} On Fire`,
+    ],
+    nerd: [
+      `${first} 2.0`, `${first}.exe`, `Dr. ${first}`, `${first} Coder`,
+      `${first} 🤓`, `Nerd ${first}`, `${first}bug`, `${first} Sci`,
+    ],
+    zoeira: [
+      `${first} do Rolê`, `${first} Zueira`, `${first} Caótico`, `${first} sem Noção`,
+      `${first} 😜`, `Rei do Meme ${first}`, `${first} Lokão`, `${first} da Bagunça`,
+    ],
+    forte: [
+      `${first} Warrior`, `${first} Titan`, `${first} 💪`, `${first} Alpha`,
+      `Fúria ${first}`, `${first} Beast`, `${first} Lendário`, `${first} Imortal`,
     ],
   };
 
-  return (templates[style] ?? templates.cute).slice(0, 6);
+  return (templates[style] ?? templates.cute).slice(0, 8);
 }
 
 async function generateWithGroq(name: string, style: string): Promise<string[]> {
@@ -47,21 +64,26 @@ async function generateWithGroq(name: string, style: string): Promise<string[]> 
     gaming: 'estilo gamer, com letras substituídas e nomenclaturas de jogos',
     romantic: 'românticos, apaixonados e emotivos',
     short: 'curtos (máximo 6 caracteres), diretos e fáceis de lembrar',
+    cool: 'estilosos, descolados e com pegada confiante',
+    nerd: 'geeks, nerds, com referências a tecnologia e ciência',
+    zoeira: 'brincalhões, zoeiros e cheios de humor brasileiro',
+    forte: 'fortes, poderosos e com pegada de guerreiro',
   };
 
   const text = await groqChat(
-    `Crie 10 apelidos criativos para alguém chamado "${name}".
+    `Crie 12 apelidos criativos para alguém chamado "${name}".
 
 Estilo: ${styleDescs[style] ?? styleDescs.cute}
 
 Regras:
 - Escreva em português brasileiro
 - Seja criativo e original
+- Varie bastante as formas (prefixos, sufixos, símbolos, diminutivos)
 - Pode usar emojis
 - NÃO numere os apelidos
 - Um apelido por linha
 
-Retorne APENAS os 10 apelidos, um por linha.`,
+Retorne APENAS os 12 apelidos, um por linha.`,
     'Você é especialista em criar apelidos criativos e divertidos em português brasileiro.'
   );
 
@@ -69,7 +91,7 @@ Retorne APENAS os 10 apelidos, um por linha.`,
     .split('\n')
     .map((n: string) => n.trim().replace(/^[-•*\d.]\s*/, ''))
     .filter((n: string) => n.length > 0)
-    .slice(0, 10);
+    .slice(0, 12);
 
   if (nicknames.length < 1) throw new Error('Empty response');
   return nicknames;
