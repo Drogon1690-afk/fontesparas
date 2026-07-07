@@ -3,29 +3,41 @@
 import { useState } from 'react';
 
 const STYLES = [
-  { value: 'cute', label: '🌸 Fofo' },
-  { value: 'funny', label: '😂 Engraçado' },
-  { value: 'aesthetic', label: '✨ Estético' },
-  { value: 'gaming', label: '🎮 Gamer' },
-  { value: 'romantic', label: '❤️ Romântico' },
-  { value: 'short', label: '⚡ Curto' },
-  { value: 'cool', label: '🔥 Estiloso' },
-  { value: 'nerd', label: '🤓 Nerd' },
-  { value: 'zoeira', label: '😜 Zoeira' },
-  { value: 'forte', label: '💪 Forte' },
-  { value: 'casal', label: '💑 Casal' },
-  { value: 'fitness', label: '🏋️ Fitness' },
-  { value: 'diva', label: '💅 Diva' },
-  { value: 'mano', label: '🧢 Mano' },
-  { value: 'otaku', label: '🌸 Otaku' },
-  { value: 'surfista', label: '🏄 Surfista' },
-  { value: 'dark', label: '🖤 Dark' },
-  { value: 'vip', label: '👑 VIP' },
+  { value: 'cute', label: '🌸 Fofo', group: 'Populares' },
+  { value: 'funny', label: '😂 Engraçado', group: 'Populares' },
+  { value: 'aesthetic', label: '✨ Estético', group: 'Populares' },
+  { value: 'cool', label: '🔥 Estiloso', group: 'Populares' },
+  { value: 'short', label: '⚡ Curto', group: 'Populares' },
+  { value: 'zoeira', label: '😜 Zoeira', group: 'Populares' },
+  { value: 'romantic', label: '❤️ Romântico', group: 'Personalidade' },
+  { value: 'casal', label: '💑 Casal', group: 'Personalidade' },
+  { value: 'diva', label: '💅 Diva', group: 'Personalidade' },
+  { value: 'mano', label: '🧢 Mano', group: 'Personalidade' },
+  { value: 'nerd', label: '🤓 Nerd', group: 'Personalidade' },
+  { value: 'forte', label: '💪 Forte', group: 'Personalidade' },
+  { value: 'gaming', label: '🎮 Gamer', group: 'Nicho & Estilo' },
+  { value: 'fitness', label: '🏋️ Fitness', group: 'Nicho & Estilo' },
+  { value: 'otaku', label: '🌸 Otaku', group: 'Nicho & Estilo' },
+  { value: 'surfista', label: '🏄 Surfista', group: 'Nicho & Estilo' },
+  { value: 'dark', label: '🖤 Dark', group: 'Nicho & Estilo' },
+  { value: 'vip', label: '👑 VIP', group: 'Nicho & Estilo' },
 ];
 
 export function NicknameGenerator() {
   const [input, setInput] = useState('');
   const [style, setStyle] = useState('cute');
+  const [showAllStyles, setShowAllStyles] = useState(false);
+
+  const styleGroups = STYLES.reduce<{ name: string; items: typeof STYLES }[]>((acc, s) => {
+    let g = acc.find(x => x.name === s.group);
+    if (!g) {
+      g = { name: s.group, items: [] };
+      acc.push(g);
+    }
+    g.items.push(s);
+    return acc;
+  }, []);
+  const hiddenStyleCount = STYLES.length - styleGroups[0].items.length;
   const [results, setResults] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -77,22 +89,43 @@ export function NicknameGenerator() {
 
           <div>
             <label className="block text-sm font-medium text-[var(--fg)] mb-2">Estilo</label>
-            <div className="flex flex-wrap gap-2">
-              {STYLES.map(s => (
-                <button
-                  key={s.value}
-                  type="button"
-                  onClick={() => setStyle(s.value)}
-                  className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
-                    style === s.value
-                      ? 'bg-[var(--color-accent)] text-white shadow-sm'
-                      : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--fg)]'
-                  }`}
-                >
-                  {s.label}
-                </button>
-              ))}
+            <div className="flex flex-col gap-3">
+              {styleGroups.map((g, gi) => {
+                if (gi > 0 && !showAllStyles) return null;
+                return (
+                  <div key={g.name}>
+                    <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--fg-faint)]">
+                      {g.name}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {g.items.map(s => (
+                        <button
+                          key={s.value}
+                          type="button"
+                          onClick={() => setStyle(s.value)}
+                          className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
+                            style === s.value
+                              ? 'bg-[var(--color-accent)] text-white shadow-sm'
+                              : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)] hover:border-[var(--color-accent)] hover:text-[var(--fg)]'
+                          }`}
+                        >
+                          {s.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
+            {!showAllStyles && (
+              <button
+                type="button"
+                onClick={() => setShowAllStyles(true)}
+                className="mt-3 text-sm font-medium text-[var(--color-accent)] hover:underline"
+              >
+                + Mais estilos ({hiddenStyleCount})
+              </button>
+            )}
           </div>
 
           <button

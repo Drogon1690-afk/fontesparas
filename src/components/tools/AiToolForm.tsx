@@ -6,6 +6,7 @@ interface ToneOption {
   value: string;
   label: string;
   emoji: string;
+  group?: string;
 }
 
 interface AiToolFormProps {
@@ -29,6 +30,21 @@ export function AiToolForm({
 }: AiToolFormProps) {
   const [input, setInput] = useState('');
   const [tone, setTone] = useState(tones[0]?.value ?? '');
+  const [showAllTones, setShowAllTones] = useState(false);
+
+  // Group tones by their `group` label, preserving first-seen order.
+  const toneGroups = tones.reduce<{ name: string; items: ToneOption[] }[]>((acc, t) => {
+    const name = t.group ?? '';
+    let g = acc.find(x => x.name === name);
+    if (!g) {
+      g = { name, items: [] };
+      acc.push(g);
+    }
+    g.items.push(t);
+    return acc;
+  }, []);
+  const hasGroups = toneGroups.length > 1;
+  const hiddenCount = hasGroups ? tones.length - toneGroups[0].items.length : 0;
   const [results, setResults] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -92,22 +108,45 @@ export function AiToolForm({
 
         <div className="mb-5">
           <label className="mb-2 block text-sm font-medium text-[var(--fg)]">Tom / Estilo</label>
-          <div className="flex flex-wrap gap-2">
-            {tones.map(t => (
-              <button
-                key={t.value}
-                type="button"
-                onClick={() => setTone(t.value)}
-                className={`rounded-full px-3 py-1.5 text-sm font-medium transition-all ${
-                  tone === t.value
-                    ? 'bg-[var(--color-accent)] text-white shadow-sm'
-                    : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)] hover:border-[var(--color-accent)]'
-                }`}
-              >
-                {t.emoji} {t.label}
-              </button>
-            ))}
+          <div className="flex flex-col gap-3">
+            {toneGroups.map((g, gi) => {
+              if (hasGroups && gi > 0 && !showAllTones) return null;
+              return (
+                <div key={g.name || gi}>
+                  {hasGroups && g.name && (
+                    <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--fg-faint)]">
+                      {g.name}
+                    </p>
+                  )}
+                  <div className="flex flex-wrap gap-2">
+                    {g.items.map(t => (
+                      <button
+                        key={t.value}
+                        type="button"
+                        onClick={() => setTone(t.value)}
+                        className={`rounded-full px-3 py-1.5 text-sm font-medium transition-all ${
+                          tone === t.value
+                            ? 'bg-[var(--color-accent)] text-white shadow-sm'
+                            : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)] hover:border-[var(--color-accent)]'
+                        }`}
+                      >
+                        {t.emoji} {t.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
+          {hasGroups && !showAllTones && (
+            <button
+              type="button"
+              onClick={() => setShowAllTones(true)}
+              className="mt-3 text-sm font-medium text-[var(--color-accent)] hover:underline"
+            >
+              + Mais estilos ({hiddenCount})
+            </button>
+          )}
         </div>
 
         <button
