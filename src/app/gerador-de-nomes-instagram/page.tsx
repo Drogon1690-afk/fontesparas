@@ -63,6 +63,14 @@ export default function GeradorDeNomesPage() {
               { value: 'cute', label: 'Fofo', emoji: '🌸' },
               { value: 'dark', label: 'Dark', emoji: '🖤' },
               { value: 'nature', label: 'Natureza', emoji: '🌿' },
+              { value: 'vintage', label: 'Vintage', emoji: '📻' },
+              { value: 'luxury', label: 'Luxo', emoji: '💎' },
+              { value: 'music', label: 'Música', emoji: '🎵' },
+              { value: 'otaku', label: 'Otaku', emoji: '🌸' },
+              { value: 'fitness', label: 'Fitness', emoji: '💪' },
+              { value: 'foodie', label: 'Gastronomia', emoji: '🍔' },
+              { value: 'travel', label: 'Viagem', emoji: '✈️' },
+              { value: 'royal', label: 'Realeza', emoji: '👑' },
             ]}
             outputLabel="Nomes sugeridos"
             submitLabel="Gerar Nomes com IA"

@@ -51,6 +51,46 @@ function generateFallbackNicknames(name: string, style: string): string[] {
       `${first} Warrior`, `${first} Titan`, `${first} 💪`, `${first} Alpha`,
       `Fúria ${first}`, `${first} Beast`, `${first} Lendário`, `${first} Imortal`,
     ],
+    casal: [
+      `${first} & Amor`, `${first} do coração`, `Meu ${first}`,
+      `${first} pra sempre`, `${first} ❤️`, `Alma gêmea ${first}`,
+      `${first} meu bem`, `Xodó ${first}`,
+    ],
+    fitness: [
+      `${first} Fit`, `${first} Strong`, `Coach ${first}`,
+      `${first} 💪`, `${first} Beast Mode`, `${first} no Shape`,
+      `${first} Monstro`, `${first} Power`,
+    ],
+    diva: [
+      `${first} Diva`, `Rainha ${first}`, `${first} 💅`,
+      `${first} Glam`, `Miss ${first}`, `${first} Slay`,
+      `${first} Poderosa`, `${first} Chic`,
+    ],
+    mano: [
+      `Mano ${first}`, `${first} da Quebrada`, `${first} 021`,
+      `${first} Style`, `${first} das Ruas`, `${first} Chapa`,
+      `${first} Truta`, `${first} Parça`,
+    ],
+    otaku: [
+      `${first}-chan`, `${first}-kun`, `${first} Senpai`,
+      `${first} 🌸`, `Otaku ${first}`, `${first}-sama`,
+      `${first}-san`, `${first} Waifu`,
+    ],
+    surfista: [
+      `${first} Surf`, `${first} das Ondas`, `${first} 🏄`,
+      `${first} Praiano`, `${first} Beach`, `${first} Maré`,
+      `${first} Radical`, `${first} Free`,
+    ],
+    dark: [
+      `${first} Sombrio`, `Dark ${first}`, `${first} 🖤`,
+      `${first} Noturno`, `${first} das Trevas`, `${first} Corvo`,
+      `${first} Void`, `${first} Eclipse`,
+    ],
+    vip: [
+      `${first} VIP`, `${first} Premium`, `${first} 👑`,
+      `${first} Top`, `${first} Ouro`, `${first} Elite`,
+      `${first} Luxo`, `${first} Prime`,
+    ],
   };
 
   return (templates[style] ?? templates.cute).slice(0, 8);
@@ -68,6 +108,14 @@ async function generateWithGroq(name: string, style: string): Promise<string[]> 
     nerd: 'geeks, nerds, com referências a tecnologia e ciência',
     zoeira: 'brincalhões, zoeiros e cheios de humor brasileiro',
     forte: 'fortes, poderosos e com pegada de guerreiro',
+    casal: 'românticos para casais, carinhosos e apaixonados',
+    fitness: 'fitness, com pegada de academia, treino e força',
+    diva: 'de diva, glamourosos, poderosos e cheios de atitude',
+    mano: 'estilo mano/street, com gíria e pegada urbana brasileira',
+    otaku: 'otaku, com sufixos japoneses e referências a anime',
+    surfista: 'de surfista e praia, descolados e livres',
+    dark: 'sombrios, misteriosos e com estética dark',
+    vip: 'exclusivos, premium e com ar de realeza',
   };
 
   const text = await groqChat(

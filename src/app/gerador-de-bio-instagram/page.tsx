@@ -63,6 +63,14 @@ export default function GeradorDeBioPage() {
               { value: 'gamer', label: 'Gamer', emoji: '🎮' },
               { value: 'fitness', label: 'Fitness', emoji: '🏋️' },
               { value: 'business', label: 'Empreendedora', emoji: '📈' },
+              { value: 'spiritual', label: 'Fé / Gospel', emoji: '🙏' },
+              { value: 'kawaii', label: 'Kawaii', emoji: '🎀' },
+              { value: 'artist', label: 'Artista', emoji: '🎨' },
+              { value: 'travel', label: 'Viagem', emoji: '✈️' },
+              { value: 'foodie', label: 'Gastronomia', emoji: '🍔' },
+              { value: 'music', label: 'Música', emoji: '🎵' },
+              { value: 'student', label: 'Estudante', emoji: '📚' },
+              { value: 'luxury', label: 'Luxo', emoji: '💎' },
             ]}
             outputLabel="Bios geradas"
             submitLabel="Gerar Bios com IA"

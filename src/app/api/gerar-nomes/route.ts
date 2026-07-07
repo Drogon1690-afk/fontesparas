@@ -59,6 +59,46 @@ function generateFallbackNames(keywords: string, tone: string): string[] {
       `${main}.bloom`, `${main}.earth`, `${main}.ocean`,
       `${main}.forest`, `${main}.sunset`,
     ],
+    vintage: [
+      `${main}.retro`, `old.${main}`, `${main}.vintage`,
+      `${main}.1998`, `${main}.classic`, `retro.${main}.br`,
+      `${main}.oldschool`, `${main}._original`,
+    ],
+    luxury: [
+      `${main}.luxe`, `${main}.gold`, `royal.${main}`,
+      `${main}.premium`, `${main}.vip`, `lux.${main}`,
+      `${main}.diamond`, `${main}.elite`,
+    ],
+    music: [
+      `${main}.music`, `${main}.beats`, `${main}.sound`,
+      `dj.${main}`, `${main}.melody`, `${main}.tunes`,
+      `${main}.records`, `${main}.acoustic`,
+    ],
+    otaku: [
+      `${main}.chan`, `${main}.kun`, `otaku.${main}`,
+      `${main}.senpai`, `${main}.desu`, `${main}.anime`,
+      `${main}.sensei`, `${main}.waifu`,
+    ],
+    fitness: [
+      `${main}.fit`, `${main}.gym`, `fit.${main}`,
+      `${main}.strong`, `${main}.workout`, `${main}.shape`,
+      `${main}.training`, `${main}.power`,
+    ],
+    foodie: [
+      `${main}.food`, `${main}.eats`, `chef.${main}`,
+      `${main}.gourmet`, `${main}.kitchen`, `${main}.foodie`,
+      `${main}.delicia`, `${main}.receitas`,
+    ],
+    travel: [
+      `${main}.travels`, `${main}.wander`, `go.${main}`,
+      `${main}.nomad`, `${main}.explore`, `${main}.trip`,
+      `${main}.wanderlust`, `${main}.ontheroad`,
+    ],
+    royal: [
+      `${main}.royal`, `queen.${main}`, `king.${main}`,
+      `${main}.crown`, `${main}.majesty`, `lord.${main}`,
+      `${main}.imperial`, `${main}.noble`,
+    ],
   };
 
   return (templates[tone] ?? templates.aesthetic).slice(0, 8);
@@ -76,6 +116,14 @@ async function generateWithGroq(keywords: string, tone: string): Promise<string[
     cute: 'fofos, delicados e carinhosos',
     dark: 'sombrios, misteriosos e com pegada dark/alternativa',
     nature: 'inspirados na natureza, com elementos como oceano, floresta e pôr do sol',
+    vintage: 'vintage e retrô, com ar nostálgico e clássico',
+    luxury: 'de luxo, sofisticados e premium',
+    music: 'musicais, para músicos, DJs e amantes de música',
+    otaku: 'otaku, com referências a anime, mangá e cultura japonesa',
+    fitness: 'fitness, ligados a academia, treino e vida saudável',
+    foodie: 'gastronômicos, para quem ama comida e culinária',
+    travel: 'de viagem, com espírito nômade e aventureiro',
+    royal: 'reais e elegantes, com pegada de realeza',
   };
 
   const text = await groqChat(

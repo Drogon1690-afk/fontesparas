@@ -13,6 +13,14 @@ const STYLES = [
   { value: 'nerd', label: '🤓 Nerd' },
   { value: 'zoeira', label: '😜 Zoeira' },
   { value: 'forte', label: '💪 Forte' },
+  { value: 'casal', label: '💑 Casal' },
+  { value: 'fitness', label: '🏋️ Fitness' },
+  { value: 'diva', label: '💅 Diva' },
+  { value: 'mano', label: '🧢 Mano' },
+  { value: 'otaku', label: '🌸 Otaku' },
+  { value: 'surfista', label: '🏄 Surfista' },
+  { value: 'dark', label: '🖤 Dark' },
+  { value: 'vip', label: '👑 VIP' },
 ];
 
 export function NicknameGenerator() {

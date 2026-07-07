@@ -63,6 +63,14 @@ export default function GeradorDeLegendas() {
               { value: 'gratidao', label: 'Gratidão', emoji: '🙏' },
               { value: 'travel', label: 'Viagem', emoji: '✈️' },
               { value: 'fitness', label: 'Fitness', emoji: '🏋️' },
+              { value: 'romantica', label: 'Romântica', emoji: '❤️' },
+              { value: 'festa', label: 'Festa', emoji: '🎉' },
+              { value: 'verao', label: 'Verão', emoji: '☀️' },
+              { value: 'selfie', label: 'Selfie', emoji: '🤳' },
+              { value: 'pet', label: 'Pet', emoji: '🐶' },
+              { value: 'moda', label: 'Moda', emoji: '👗' },
+              { value: 'gastronomia', label: 'Gastronomia', emoji: '🍔' },
+              { value: 'sarcastica', label: 'Sarcástica', emoji: '😏' },
             ]}
             outputLabel="Legendas geradas"
             submitLabel="Gerar Legendas com IA"
