@@ -1,0 +1,14 @@
+# Cloudflare Pages redirects (Wave 3). Parity with the Next.js source:
+# - /sitemap.xml was served by the Next app (and is the URL robots.txt
+#   declares); Astro emits sitemap-index.xml, so redirect the old URL.
+/sitemap.xml /sitemap-index.xml 301
+# - /gerador-de-fontes was a Next page that only redirected to /
+#   (src/app/gerador-de-fontes/page.tsx).
+# - /about, /blog, /contact, /outreach were permanent redirects to /
+#   in the source next.config.ts.
+/gerador-de-fontes / 301
+/about / 301
+/blog / 301
+/blog/* / 301
+/contact / 301
+/outreach / 301

@@ -1,0 +1,11 @@
+---
+// Ported from source src/components/ArticleContent.tsx: renders the
+// long-form SEO article HTML verbatim (.article-body styles in globals.css).
+interface Props { html: string }
+const { html } = Astro.props;
+---
+<section class="border-t border-[var(--border)] bg-[var(--bg)] py-14">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    <article class="article-body" set:html={html} />
+  </div>
+</section>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://fontesig.com/sitemap.xml
+Host: https://fontesig.com

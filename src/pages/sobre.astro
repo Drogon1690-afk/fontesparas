@@ -1,0 +1,141 @@
+---
+// Página de confiança (Wave 3): portada de src/app/sobre/page.tsx do
+// fonte Next.js e EXPANDIDA conforme o plano: como funciona (Unicode),
+// para quem é, o que o site não faz (sem afiliação com Instagram/Meta)
+// e visão geral das 11 ferramentas com links internos.
+// Regras: zero travessões, parágrafos curtos, pt-BR simples.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildPageMetadata, breadcrumbJsonLd, webPageJsonLd } from '../lib/seo';
+import { siteConfig } from '../lib/constants';
+
+const meta = buildPageMetadata({
+  title: `Sobre Nós | ${siteConfig.name}`,
+  description: 'Conheça o Fontes IG: fontes para Instagram, frases para bio, símbolos para nick e bio, nicks, emojis e geradores com IA. Grátis e sem cadastro.',
+  path: '/sobre',
+});
+---
+<BaseLayout {...meta}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd([
+    { name: 'Início', path: '/' },
+    { name: 'Sobre Nós', path: '/sobre' },
+  ]))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(webPageJsonLd({
+    type: 'AboutPage',
+    name: meta.title,
+    description: meta.description,
+    path: '/sobre',
+  }))} />
+
+  <section class="border-b border-[var(--border)] bg-[var(--card)] py-10">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <nav class="mb-4 flex items-center gap-2 text-sm text-[var(--fg-faint)]" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors">Início</a>
+        <span>/</span>
+        <span class="text-[var(--fg)]">Sobre Nós</span>
+      </nav>
+      <h1 class="mb-3 text-3xl font-extrabold text-[var(--fg)] sm:text-4xl">Sobre o {siteConfig.name}</h1>
+      <p class="text-[var(--fg-muted)] leading-relaxed">
+        Ferramentas gratuitas de fontes para Instagram: copie e cole letras, frases e símbolos no seu perfil.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 text-[var(--fg-muted)] leading-relaxed space-y-4">
+      <p>
+        O <strong class="text-[var(--fg)]">{siteConfig.name}</strong> nasceu com um objetivo simples: oferecer
+        as melhores ferramentas gratuitas para quem quer se destacar no Instagram.
+      </p>
+      <p>
+        Criar conteúdo bonito, criativo e que engaja não deveria ser complicado nem exigir pagamento.
+        Por isso, criamos um espaço 100% gratuito, sem cadastro e sem complicação.
+      </p>
+
+      <h2 class="text-2xl font-bold text-[var(--fg)] pt-4">Nossas ferramentas</h2>
+      <p>
+        O <a href="/" class="text-[var(--color-accent)] hover:underline">Gerador de Fontes para Instagram</a> transforma
+        o seu texto em mais de 900 estilos de letras para bio, legendas e comentários.
+        Você digita, escolhe o estilo e copia.
+      </p>
+      <p>
+        O <a href="/gerador-de-bio-instagram" class="text-[var(--color-accent)] hover:underline">Gerador de Bio com IA</a> e
+        o <a href="/gerador-de-legendas" class="text-[var(--color-accent)] hover:underline">Gerador de Legendas</a> criam
+        textos prontos em segundos, a partir do que você digita.
+      </p>
+      <p>
+        O <a href="/gerador-de-nomes-instagram" class="text-[var(--color-accent)] hover:underline">Gerador de Nomes</a> e
+        o <a href="/gerador-de-apelidos" class="text-[var(--color-accent)] hover:underline">Gerador de Apelidos</a> ajudam
+        você a encontrar o nome certo para cada perfil, contato ou jogo.
+      </p>
+      <p>
+        A página de <a href="/frases-para-bio-do-instagram" class="text-[var(--color-accent)] hover:underline">Frases para Bio</a> reúne
+        mais de 300 frases prontas, separadas por categoria.
+        O <a href="/espaco-invisivel" class="text-[var(--color-accent)] hover:underline">Espaço Invisível</a> e a biblioteca
+        de <a href="/simbolos-para-nick-e-bio" class="text-[var(--color-accent)] hover:underline">Símbolos para Nick e Bio</a> completam
+        a sua bio.
+      </p>
+      <p>
+        Você também pode copiar <a href="/emojis-para-copiar" class="text-[var(--color-accent)] hover:underline">Emojis</a>,
+        gerar <a href="/gerador-de-hashtags" class="text-[var(--color-accent)] hover:underline">Hashtags</a> por nicho
+        e criar <a href="/nicks-para-free-fire" class="text-[var(--color-accent)] hover:underline">Nicks para Free Fire</a> com
+        símbolos e espaço invisível.
+      </p>
+
+      <h2 class="text-2xl font-bold text-[var(--fg)] pt-4">Como funciona</h2>
+      <p>
+        As fontes do {siteConfig.name} usam caracteres Unicode.
+        O Instagram não tem um botão de fontes na bio, então o truque é simples.
+      </p>
+      <p>
+        O gerador troca cada letra por um caractere parecido de outro conjunto do padrão Unicode.
+        Você copia o texto gerado e cola no Instagram.
+      </p>
+      <p>
+        Como são caracteres de verdade, e não uma imagem, o texto aparece na maioria dos celulares,
+        no Android e no iPhone.
+      </p>
+      <p>
+        Em aparelhos muito antigos, alguns estilos podem virar quadradinhos.
+        O conversor funciona direto no seu navegador: nada para instalar, sem conta e sem login.
+      </p>
+      <p>
+        Nas ferramentas com IA, o texto que você digita é enviado só para gerar a resposta na hora.
+        Ele não fica guardado nem ligado ao seu nome.
+      </p>
+
+      <h2 class="text-2xl font-bold text-[var(--fg)] pt-4">Para quem é</h2>
+      <p>
+        O {siteConfig.name} é para quem usa o Instagram e quer um perfil com mais personalidade:
+        criadores de conteúdo, lojas, profissionais e quem só quer deixar a bio mais bonita.
+      </p>
+      <p>
+        Se você vende pelo Instagram, as ferramentas ajudam a destacar a bio, as legendas e os destaques.
+        Se usa por diversão, elas ajudam a montar um perfil do seu jeito.
+      </p>
+
+      <h2 class="text-2xl font-bold text-[var(--fg)] pt-4">O que o {siteConfig.name} não faz</h2>
+      <p>
+        O {siteConfig.name} não tem nenhuma ligação com o Instagram nem com a Meta.
+        Somos uma ferramenta independente.
+      </p>
+      <p>
+        Nós nunca pedimos a sua senha do Instagram.
+        Nenhuma ferramenta do site precisa do seu login para funcionar.
+      </p>
+      <p>
+        Também não postamos nada por você.
+        Você copia o texto gerado e cola onde quiser, no seu tempo.
+      </p>
+
+      <h2 class="text-2xl font-bold text-[var(--fg)] pt-4">Fale com a gente</h2>
+      <p>
+        Trabalhamos sempre para adicionar novos estilos, ferramentas e conteúdos.
+        Fazemos isso ouvindo o retorno de quem usa o site.
+      </p>
+      <p>
+        Tem uma sugestão? Fale com a gente pela nossa{' '}
+        <a href="/contato" class="text-[var(--color-accent)] hover:underline">página de contato</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

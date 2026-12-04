@@ -1,0 +1,83 @@
+---
+// Ported from source src/components/Footer.tsx.
+// Ajustes pós-Wave 3 (decisão do shabi, 3 dez 2026): descrição da marca
+// reescrita com a intenção de "fontes para instagram" e e-mail do site
+// (contato@fontesig.com) adicionado sob a descrição.
+import { siteConfig } from '../lib/constants';
+import Logo from './Logo.astro';
+
+const toolLinks = [
+  { href: '/', label: '✍️ Gerador de Fontes' },
+  { href: '/gerador-de-bio-instagram', label: '🤖 Bio para Instagram' },
+  { href: '/gerador-de-legendas', label: '📸 Gerador de Legendas' },
+  { href: '/gerador-de-nomes-instagram', label: '🎯 Nomes para Instagram' },
+  { href: '/gerador-de-apelidos', label: '😄 Gerador de Apelidos' },
+  { href: '/emojis-para-copiar', label: '😍 Emojis para Copiar' },
+  { href: '/gerador-de-hashtags', label: '🏷️ Gerador de Hashtags' },
+  { href: '/frases-para-bio-do-instagram', label: '💬 Frases para Bio' },
+  { href: '/espaco-invisivel', label: '👻 Espaço Invisível' },
+  { href: '/nicks-para-free-fire', label: '🎮 Nicks para Free Fire' },
+  { href: '/simbolos-para-nick-e-bio', label: '✦ Símbolos para Nick e Bio' },
+];
+const infoLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/sobre', label: 'Sobre Nós' },
+  { href: '/contato', label: 'Contato' },
+  { href: '/politica-de-privacidade', label: 'Política de Privacidade' },
+  { href: '/termos-de-uso', label: 'Termos de Uso' },
+];
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-[var(--border)] bg-[var(--card)] mt-16">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-1">
+        <div class="mb-3"><Logo /></div>
+        <p class="text-sm text-[var(--fg-faint)] leading-relaxed">
+          Converta seu texto em fontes para Instagram com +900 estilos para copiar e colar na bio, no nome, nas legendas e nos comentários. É grátis e não precisa de cadastro.
+        </p>
+        <p class="mt-3 text-sm">
+          <a href="mailto:contato@fontesig.com" class="text-[var(--fg-muted)] hover:text-[var(--color-accent)] transition-colors">✉️ contato@fontesig.com</a>
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-semibold text-sm text-[var(--fg)] mb-3 uppercase tracking-wider">Ferramentas</h2>
+        <ul class="space-y-2">
+          {toolLinks.map(tool => (
+            <li><a href={tool.href} class="text-sm text-[var(--fg-muted)] hover:text-[var(--color-accent)] transition-colors">{tool.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-semibold text-sm text-[var(--fg)] mb-3 uppercase tracking-wider">Conteúdo</h2>
+        <ul class="space-y-2">
+          {[
+            { href: '/', label: 'Guia de Fontes' },
+            { href: '/gerador-de-bio-instagram', label: 'Guia de Bio' },
+            { href: '/gerador-de-legendas', label: 'Guia de Legendas' },
+            { href: '/gerador-de-nomes-instagram', label: 'Guia de Nomes' },
+            { href: '/gerador-de-hashtags', label: 'Guia de Hashtags' },
+          ].map(item => (
+            <li><a href={item.href} class="text-sm text-[var(--fg-muted)] hover:text-[var(--color-accent)] transition-colors">{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-semibold text-sm text-[var(--fg)] mb-3 uppercase tracking-wider">Informações</h2>
+        <ul class="space-y-2">
+          {infoLinks.map(item => (
+            <li><a href={item.href} class="text-sm text-[var(--fg-muted)] hover:text-[var(--color-accent)] transition-colors">{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t border-[var(--border)] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-[var(--fg-faint)]">© {year} {siteConfig.name}. Todos os direitos reservados.</p>
+      <p class="text-xs text-[var(--fg-faint)]">Feito com ❤️ no Brasil 🇧🇷</p>
+    </div>
+  </div>
+</footer>

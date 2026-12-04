@@ -1,0 +1,456 @@
+---
+// Ported from source src/app/emojis-para-copiar/page.tsx: structure, text
+// and classes verbatim. Note: the emojis page has NO src/content/*.ts file
+// in the source; its copy lives inline in page.tsx and its FAQs are defined
+// in that same file: both are reproduced here exactly.
+// Content recommendations pass (3 Dec 2026): intro superlative replaced
+// with the true count (912 emojis, 12 categories, data-driven), FAQ 3
+// answer corrected for the old-device box (□) case, and the article
+// expanded to the plan standard with 7 new sections (passo a passo
+// Android/iPhone/PC, combos prontos, emoji vs simbolo, superficies,
+// categorias, quadradinho, erros comuns).
+// JSON-LD: layout graph + BreadcrumbList + FAQPage + SoftwareApplication = 4 blocks (plan max).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { EmojiPicker } from '../components/islands/EmojiPicker';
+import { ShareBar } from '../components/islands/ShareBar';
+import RelatedTools from '../components/RelatedTools.astro';
+import { emojiCategories, heartMeanings } from '../lib/emoji-data';
+import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd, softwareAppJsonLd } from '../lib/seo';
+
+const totalEmojis = emojiCategories.reduce((sum, c) => sum + c.emojis.length, 0);
+
+const meta = buildPageMetadata({
+  title: `Emojis para Copiar: Copie e Cole +${totalEmojis} Grátis no Instagram`,
+  description: `Copie e cole +${totalEmojis} emojis grátis na bio, nas legendas e nos comentários do Instagram. Escolha por categoria, monte combos aesthetic e cole sem cadastro.`,
+  path: '/emojis-para-copiar',
+});
+
+const faqs = [
+  {
+    question: 'Como copiar e colar emojis?',
+    answer: 'Clique em qualquer emoji da lista para copiá-lo instantaneamente. Depois é só colar na bio, legenda, comentário ou mensagem do Instagram, WhatsApp ou TikTok.',
+  },
+  {
+    question: 'Posso selecionar vários emojis de uma vez?',
+    answer: 'Sim! Dê um duplo clique nos emojis para adicioná-los à sua seleção, depois clique em "Copiar seleção" para copiar todos juntos.',
+  },
+  {
+    question: 'Os emojis funcionam em todos os dispositivos?',
+    answer: 'Os emojis são caracteres Unicode e funcionam no iPhone, no Android, no Windows e no Mac, nas redes sociais e nos aplicativos de mensagens. Em aparelhos muito antigos, um emoji novo pode aparecer como quadradinho. Nesse caso, prefira os emojis clássicos.',
+  },
+  {
+    question: 'Qual o significado das cores dos corações?',
+    answer: 'Cada cor de coração tem um significado diferente: vermelho é paixão, azul é confiança, roxo é espiritualidade. Veja a lista completa mais abaixo na página.',
+  },
+  {
+    question: 'O que são símbolos aesthetic?',
+    answer: 'São símbolos minimalistas (como ⋆ ˚ ✧ ☾) usados para deixar a bio ou legenda do Instagram com uma aparência mais clean, estética ou "dark aesthetic".',
+  },
+];
+---
+<BaseLayout {...meta}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd([
+    { name: 'Início', path: '/' },
+    { name: 'Emojis para Copiar', path: '/emojis-para-copiar' },
+  ]))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqs))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(softwareAppJsonLd({ name: 'Emojis para Copiar e Colar', description: 'Copie e cole emojis para Instagram, WhatsApp e TikTok. Centenas de emojis organizados por categoria.', url: 'https://fontesig.com/emojis-para-copiar' }))} />
+
+  <section class="border-b border-[var(--border)] bg-[var(--card)] py-10">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <nav class="mb-4 flex items-center gap-2 text-sm text-[var(--fg-faint)]" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors">Início</a>
+        <span>/</span>
+        <span class="text-[var(--fg)]">Emojis para Copiar</span>
+      </nav>
+      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/10 px-4 py-1.5 text-sm font-medium text-[var(--color-accent)]">
+        😍 +{totalEmojis} emojis grátis
+      </div>
+      <h1 class="mb-3 text-3xl font-extrabold text-[var(--fg)] sm:text-4xl">
+        Emojis para Copiar e Colar
+      </h1>
+      <p class="max-w-2xl text-[var(--fg-muted)] leading-relaxed">
+        São {totalEmojis} emojis organizados em {emojiCategories.length} categorias para Instagram, WhatsApp e TikTok. Carinhas, corações, animais,
+        comida, natureza, símbolos aesthetic e muito mais. Clique para copiar, sem precisar de teclado especial!
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <EmojiPicker client:load />
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-4 text-2xl font-bold text-[var(--fg)]">Como Copiar e Colar Emojis Passo a Passo</h2>
+      <div class="prose prose-sm max-w-none text-[var(--fg-muted)] space-y-3">
+        <p>
+          Copiar aqui é rápido: você toca ou clica no emoji e ele vai direto para a área de transferência.
+          Depois, é só colar no aplicativo que você quiser.
+        </p>
+        <p>
+          O passo a passo muda um pouco em cada aparelho. Veja como fazer no Android, no iPhone e no computador.
+        </p>
+        <h3 class="pt-2 text-base font-semibold text-[var(--fg)]">No Android</h3>
+        <p>
+          1. Toque no emoji que você quer usar. Ele é copiado na hora, sem abrir nenhuma outra tela.
+        </p>
+        <p>
+          2. Abra o Instagram, o WhatsApp ou outro aplicativo. Toque no campo de texto e segure por um segundo.
+        </p>
+        <p>
+          3. Toque em Colar. O emoji aparece no texto e você já pode enviar ou publicar.
+        </p>
+        <p>
+          Quer levar vários de uma vez? Dê um duplo toque nos emojis para montar a sua seleção.
+          Depois toque em Copiar seleção e cole tudo junto.
+        </p>
+        <h3 class="pt-2 text-base font-semibold text-[var(--fg)]">No iPhone</h3>
+        <p>
+          1. Toque no emoji escolhido. A cópia acontece na hora, igual ao Android.
+        </p>
+        <p>
+          2. Abra o aplicativo onde você quer usar o emoji. Toque e segure no campo de texto.
+        </p>
+        <p>
+          3. Toque em Colar no menu que aparece. Pronto: o emoji entra no texto.
+        </p>
+        <p>
+          Nos dois sistemas, o caminho é quase igual. A diferença fica só no visual do menu de colar.
+        </p>
+        <h3 class="pt-2 text-base font-semibold text-[var(--fg)]">No PC e no Mac</h3>
+        <p>
+          1. Clique no emoji com o mouse. Ele é copiado sem você precisar selecionar nada.
+        </p>
+        <p>
+          2. Clique no campo onde o emoji vai entrar: um post, um comentário ou uma conversa.
+        </p>
+        <p>
+          3. Cole com Ctrl+V no Windows. No Mac, use Cmd+V.
+        </p>
+        <p>
+          Esse jeito funciona no navegador e na maioria dos programas.
+          Você não precisa instalar teclado de emoji nem extensão.
+        </p>
+        <p>
+          Dica: depois de colar, confira o texto antes de enviar.
+          Às vezes, o emoji entra no fim da frase errada e muda o sentido.
+        </p>
+        <p>
+          Se nada acontecer ao colar, copie o emoji de novo e tente outra vez.
+          Alguns aplicativos pedem que você toque no campo de texto antes de colar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--border)] bg-[var(--card)] py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-6 text-2xl font-bold text-[var(--fg)]">Significado das Cores dos Corações</h2>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {heartMeanings.map(heart => (
+          <div class="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
+            <span class="text-2xl">{heart.emoji}</span>
+            <div>
+              <h3 class="font-semibold text-[var(--fg)] text-sm">{heart.color}</h3>
+              <p class="text-xs text-[var(--fg-muted)]">{heart.meaning}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-4 text-2xl font-bold text-[var(--fg)]">Combos de Emojis Prontos para Copiar</h2>
+      <div class="prose prose-sm max-w-none text-[var(--fg-muted)] space-y-3">
+        <p>
+          Um combo é um grupo de emojis e símbolos que combinam entre si.
+          Juntos, eles criam um tema: amor, festa, praia, motivação e outros.
+        </p>
+        <p>
+          Os combos servem para quem quer um visual pronto.
+          Você copia o grupo inteiro e cola na bio ou na legenda, sem montar um por um.
+        </p>
+        <p>
+          Você não precisa decorar combinações.
+          Comece com um combo pronto e mude um emoji por vez, até ele ficar com a sua cara.
+        </p>
+      </div>
+      <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+          <h3 class="font-semibold text-[var(--fg)] text-sm">Apaixonada</h3>
+          <p class="mt-1 text-lg">💕 🥰 💖 ✨</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+          <h3 class="font-semibold text-[var(--fg)] text-sm">Motivacional</h3>
+          <p class="mt-1 text-lg">🔥 💪 ⚡ 🚀</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+          <h3 class="font-semibold text-[var(--fg)] text-sm">Fofinho</h3>
+          <p class="mt-1 text-lg">🐰 🧸 🎀 🍓</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+          <h3 class="font-semibold text-[var(--fg)] text-sm">Boa Noite</h3>
+          <p class="mt-1 text-lg">🌙 ✨ 😴 💤</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+          <h3 class="font-semibold text-[var(--fg)] text-sm">Praia e Verão</h3>
+          <p class="mt-1 text-lg">🌊 ☀️ 🏖️ 🍹</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+          <h3 class="font-semibold text-[var(--fg)] text-sm">Café e Trabalho</h3>
+          <p class="mt-1 text-lg">☕ 💻 📝 🌸</p>
+        </div>
+      </div>
+      <div class="prose prose-sm mt-6 max-w-none text-[var(--fg-muted)] space-y-3">
+        <p>
+          Tem combo para quase toda ocasião: aniversário, boa noite, café, games e romance.
+          Se faltar o seu tema, misture dois combos e crie um novo.
+        </p>
+        <p>
+          Você também pode ajustar o combo. Apague um emoji que não combina e adicione outro da lista.
+          O combo continua com a sua cara.
+        </p>
+        <p>
+          Você encontra combos prontos na ferramenta desta página.
+          E com o duplo toque você monta o seu próprio combo, do seu jeito.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-4 text-2xl font-bold text-[var(--fg)]">Emoji e Símbolo: Qual a Diferença?</h2>
+      <div class="prose prose-sm max-w-none text-[var(--fg-muted)] space-y-3">
+        <p>
+          Emoji e símbolo não são a mesma coisa. O emoji é um desenho colorido, como uma carinha ou um coração.
+          O símbolo é um caractere simples, como ⋆, ✧ e ☾.
+        </p>
+        <p>
+          Os dois fazem parte do padrão Unicode e funcionam com copiar e colar.
+          A diferença é o visual: o emoji chama mais atenção, o símbolo é mais discreto.
+        </p>
+        <p>
+          Na bio, os dois combinam bem. Use emojis para mostrar emoção e símbolos para decorar e organizar as linhas.
+        </p>
+        <p>
+          Nesta página, os símbolos aesthetic ficam na categoria própria deles.
+          Os corações de símbolo, como ♡ e ♥, também entram nesse grupo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-4 text-2xl font-bold text-[var(--fg)]">Como Usar Emojis na Bio do Instagram?</h2>
+      <div class="prose prose-sm max-w-none text-[var(--fg-muted)] space-y-3">
+        <p>
+          Os <strong class="text-[var(--fg)]">emojis aesthetic</strong> são combinações simples de símbolos.
+          Eles dão um ar mais limpo (clean) ou misterioso (dark) ao perfil.
+        </p>
+        <p>
+          Use símbolos como <strong class="text-[var(--fg)]">⋆ ˚ ✧ ☾ ⊹</strong> para decorar sua bio, seu nome e suas legendas.
+          Você decora tudo sem poluir o visual.
+        </p>
+        <p>
+          Para usar: escolha os emojis que combinam com o estilo do seu perfil, copie e cole direto na bio.
+          Combine com nossas <a href="/" class="text-[var(--color-accent)] hover:underline">fontes especiais</a> para
+          um resultado ainda mais criativo. Os emojis funcionam bem no Instagram, TikTok, Twitter (X) e WhatsApp.
+        </p>
+        <p>
+          No celular, Android ou iPhone, toque no emoji para copiar. Depois toque e segure onde quer colar e escolha Colar.
+          No PC, clique no emoji e cole com Ctrl+V. No Mac, use Cmd+V.
+        </p>
+        <p>
+          Quer um visual pronto? Copie um combo aesthetic inteiro e cole na bio ou na legenda.
+          Os combos já vêm com emojis e símbolos combinados. Você não precisa montar um por um.
+        </p>
+        <p>
+          Cole seus emojis na bio, nas legendas, nos comentários e nos Stories. Eles aparecem do mesmo jeito em todos esses lugares.
+        </p>
+        <p>
+          Dica: use poucos e bons. Escolha de 2 a 4 emojis que combinam com você.
+          Bios cheias de símbolos aleatórios costumam ter menos engajamento.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-4 text-2xl font-bold text-[var(--fg)]">Emojis na Bio, nas Legendas, nos Stories e nos Comentários</h2>
+      <div class="prose prose-sm max-w-none text-[var(--fg-muted)] space-y-3">
+        <p>
+          O mesmo emoji pode ter funções diferentes em cada lugar do Instagram.
+          Entender isso ajuda você a usar a dose certa em cada espaço.
+        </p>
+        <p>
+          <strong class="text-[var(--fg)]">Na bio</strong>, o espaço é curto.
+          Use poucos emojis para mostrar quem você é e o que você faz. Um ou dois por linha já bastam.
+        </p>
+        <p>
+          <strong class="text-[var(--fg)]">Nas legendas</strong>, os emojis ajudam a separar os assuntos e a dar ritmo ao texto.
+          Coloque um no fim de uma frase ou no começo de um tópico.
+        </p>
+        <p>
+          <strong class="text-[var(--fg)]">Nos comentários</strong>, a conversa é rápida.
+          Um emoji sozinho já reage a um post ou responde a um elogio. Carinhas e corações são os mais usados aqui.
+        </p>
+        <p>
+          <strong class="text-[var(--fg)]">Nos Stories</strong>, os emojis aparecem em textos e respostas rápidas.
+          Como o Story some em 24 horas, vale testar combos mais ousados e ver a reação do público.
+        </p>
+        <p>
+          <strong class="text-[var(--fg)]">Nos destaques</strong>, emojis e símbolos aparecem nas capas e nos títulos.
+          Eles ajudam o visitante a achar cada tema no seu perfil.
+        </p>
+        <p>
+          Regra simples: quanto menor o espaço, menor a quantidade.
+          Bio pede pouco, legenda aceita mais, comentário pede quase nada.
+        </p>
+        <p>
+          Em todos os lugares, o emoji apoia o texto.
+          Ele não precisa substituir as palavras importantes da sua mensagem.
+        </p>
+        <p>
+          Teste e observe. Os emojis que geram resposta do seu público são os certos para o seu perfil.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-4 text-2xl font-bold text-[var(--fg)]">Para Que Serve Cada Categoria de Emojis</h2>
+      <div class="prose prose-sm max-w-none text-[var(--fg-muted)] space-y-3">
+        <p>
+          A lista desta página tem {emojiCategories.length} categorias.
+          Cada uma combina com um tipo de post ou de conversa. Veja as mais usadas:
+        </p>
+        <p>
+          <strong class="text-[var(--fg)]">Carinhas e gestos</strong> mostram emoção e reação.
+          São os emojis de todo dia, para comentários, conversas e legendas leves.
+        </p>
+        <p>
+          <strong class="text-[var(--fg)]">Corações</strong> falam de carinho, amor e apoio.
+          Cada cor tem um significado próprio, como você viu na seção de corações acima.
+        </p>
+        <p>
+          <strong class="text-[var(--fg)]">Animais, comida e natureza</strong> combinam com o tema do post.
+          Foto de praia pede sol e onda. Foto de receita pede os ingredientes em emoji.
+        </p>
+        <p>
+          <strong class="text-[var(--fg)]">Setas e formas</strong> ajudam a organizar listas na bio.
+          Use uma seta ou um símbolo para marcar cada linha e deixar a leitura fácil.
+        </p>
+        <p>
+          <strong class="text-[var(--fg)]">Símbolos aesthetic</strong> são decoração pura.
+          Eles entram no nome e na bio para criar um estilo clean ou dark, sem dizer nenhuma palavra.
+        </p>
+        <p>
+          <strong class="text-[var(--fg)]">Bandeiras</strong> combinam com viagens, idiomas e datas de outros países.
+          Roupas e acessórios combinam com posts de moda, look do dia e lojas.
+        </p>
+        <p>
+          Na dúvida, escolha pela situação: emoção pede carinha, tema pede objeto, decoração pede símbolo aesthetic.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-4 text-2xl font-bold text-[var(--fg)]">Emoji Virou um Quadradinho (□)? Entenda e Resolva</h2>
+      <div class="prose prose-sm max-w-none text-[var(--fg-muted)] space-y-3">
+        <p>
+          Às vezes, um emoji aparece como um quadradinho vazio, o □.
+          Isso acontece quando o aparelho de quem vê não conhece aquele emoji.
+        </p>
+        <p>
+          Emojis novos chegam com as atualizações do sistema.
+          Celulares antigos, sem atualização, não têm o desenho dos emojis recentes. No lugar, eles mostram o quadradinho.
+        </p>
+        <p>
+          O detalhe importante: quem decide é o aparelho de quem recebe.
+          Seu celular pode mostrar o emoji certo e o do seu seguidor, não.
+        </p>
+        <p>
+          Para reduzir o problema, prefira emojis clássicos em textos importantes.
+          Carinhas, corações e símbolos antigos funcionam em quase todos os aparelhos.
+        </p>
+        <p>
+          Mantenha seu celular e seus aplicativos atualizados.
+          E, antes de um post importante, teste os emojis em outro aparelho, se puder.
+        </p>
+        <p>
+          Se o quadradinho aparece só em um aplicativo, atualize esse aplicativo.
+          Muitas vezes, a falha é dele, e não do celular.
+        </p>
+        <p>
+          No computador, o problema é mais raro.
+          Navegadores e sistemas atuais recebem os emojis novos com mais rapidez que celulares antigos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-4 text-2xl font-bold text-[var(--fg)]">Erros Comuns ao Usar Emojis</h2>
+      <div class="prose prose-sm max-w-none text-[var(--fg-muted)] space-y-3">
+        <p>
+          Usar emoji demais é o erro mais comum. Quando tudo chama atenção, nada chama atenção.
+          Escolha poucos e bons, como você viu nas dicas desta página.
+        </p>
+        <p>
+          Outro erro é usar emoji sem saber o significado.
+          Alguns têm duplo sentido e podem mudar a mensagem. Na dúvida, escolha um emoji simples e claro.
+        </p>
+        <p>
+          Não troque palavras importantes por emojis.
+          Quem usa leitor de tela ouve o nome de cada emoji, e a frase pode ficar confusa.
+        </p>
+        <p>
+          Evite combos aleatórios, sem tema. Um combo bonito combina com o post.
+          Um combo qualquer só polui o visual do perfil.
+        </p>
+        <p>
+          Por fim, revise antes de postar.
+          Confira se os emojis colaram no lugar certo e se nenhum virou quadradinho.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <p class="text-sm text-[var(--fg-muted)] leading-relaxed">
+        Os emojis fazem parte do padrão Unicode. Saiba mais sobre como funcionam no site do
+        <a href="https://home.unicode.org/" target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] hover:underline">Unicode Consortium</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--border)] bg-[var(--card)] py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-6 text-2xl font-bold text-[var(--fg)]">Perguntas Frequentes</h2>
+      <div class="flex flex-col gap-4">
+        {faqs.map(faq => (
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5">
+            <h3 class="mb-2 font-semibold text-[var(--fg)]">{faq.question}</h3>
+            <p class="text-sm text-[var(--fg-muted)] leading-relaxed">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ShareBar title="Emojis para Copiar: Copie e Cole +912 Grátis no Instagram" client:load />
+  <RelatedTools exclude="/emojis-para-copiar" />
+</BaseLayout>

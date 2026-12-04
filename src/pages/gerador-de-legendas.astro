@@ -1,0 +1,127 @@
+---
+// Ported from source src/app/gerador-de-legendas/page.tsx: structure,
+// text and classes verbatim. JSON-LD: layout graph + BreadcrumbList +
+// FAQPage + SoftwareApplication = 4 blocks (plan max). Article content and
+// FAQs come from src/content/legendas.ts (Wave 2 port: paragraphs over
+// ~50 words split; see that file's header). Wave 2.5 (3 Dec 2026):
+// transactional meta rewrite at source, hero and tips re-voiced to
+// voce + imperatives, em dash removed from this comment.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleContent from '../components/ArticleContent.astro';
+import { AiToolForm } from '../components/islands/AiToolForm';
+import { ShareBar } from '../components/islands/ShareBar';
+import RelatedTools from '../components/RelatedTools.astro';
+import legendasContent, { faqs } from '../content/legendas';
+import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd, softwareAppJsonLd } from '../lib/seo';
+
+const meta = buildPageMetadata({
+  title: 'Legendas para Instagram: Crie com IA, Copie e Engaje Mais',
+  description:
+    'Descreva sua foto, escolha entre 18 tons e gere legendas criativas para posts, Reels e Stories em segundos. Depois, copie, cole e poste. É grátis!',
+  path: '/gerador-de-legendas',
+});
+
+const tones = [
+  { value: 'viral', label: 'Viral', emoji: '🔥', group: 'Populares' },
+  { value: 'aesthetic', label: 'Estético', emoji: '✨', group: 'Populares' },
+  { value: 'casual', label: 'Casual', emoji: '😊', group: 'Populares' },
+  { value: 'funny', label: 'Engraçado', emoji: '😂', group: 'Populares' },
+  { value: 'inspirational', label: 'Inspirador', emoji: '💪', group: 'Populares' },
+  { value: 'sarcastica', label: 'Sarcástica', emoji: '😏', group: 'Populares' },
+  { value: 'romantica', label: 'Romântica', emoji: '❤️', group: 'Momentos' },
+  { value: 'festa', label: 'Festa', emoji: '🎉', group: 'Momentos' },
+  { value: 'verao', label: 'Verão', emoji: '☀️', group: 'Momentos' },
+  { value: 'selfie', label: 'Selfie', emoji: '🤳', group: 'Momentos' },
+  { value: 'gratidao', label: 'Gratidão', emoji: '🙏', group: 'Momentos' },
+  { value: 'reflexiva', label: 'Reflexiva', emoji: '🌙', group: 'Momentos' },
+  { value: 'business', label: 'Negócios', emoji: '💼', group: 'Nicho' },
+  { value: 'fitness', label: 'Fitness', emoji: '🏋️', group: 'Nicho' },
+  { value: 'travel', label: 'Viagem', emoji: '✈️', group: 'Nicho' },
+  { value: 'pet', label: 'Pet', emoji: '🐶', group: 'Nicho' },
+  { value: 'moda', label: 'Moda', emoji: '👗', group: 'Nicho' },
+  { value: 'gastronomia', label: 'Gastronomia', emoji: '🍔', group: 'Nicho' },
+];
+
+const tips = [
+  { icon: '❓', title: 'Faça perguntas', desc: 'Faça perguntas na legenda. Assim, você incentiva comentários e aumenta o engajamento.' },
+  { icon: '📖', title: 'Conte uma história', desc: 'Conte algo real e conecte-se com as pessoas, em vez de só descrever a foto.' },
+  { icon: '#️⃣', title: 'Use hashtags', desc: 'Combine suas legendas com o nosso Gerador de Hashtags e alcance mais pessoas.' },
+  { icon: '⏰', title: 'Poste no horário certo', desc: 'Publique nos horários de pico do seu público e aproveite melhor cada legenda boa.' },
+];
+---
+<BaseLayout {...meta}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd([
+    { name: 'Início', path: '/' },
+    { name: 'Gerador de Legendas', path: '/gerador-de-legendas' },
+  ]))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqs))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(softwareAppJsonLd({ name: 'Gerador de Legendas para Instagram', description: 'Gere legendas virais para posts e Reels do Instagram com IA. 100% grátis.', url: 'https://fontesig.com/gerador-de-legendas' }))} />
+
+  <section class="border-b border-[var(--border)] bg-[var(--card)] py-10">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <nav class="mb-4 flex items-center gap-2 text-sm text-[var(--fg-faint)]" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors">Início</a>
+        <span>/</span>
+        <span class="text-[var(--fg)]">Gerador de Legendas</span>
+      </nav>
+      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-xs font-medium text-purple-700 dark:border-purple-800 dark:bg-purple-900/20 dark:text-purple-400">
+        🤖 Powered by IA
+      </div>
+      <h1 class="mb-3 text-3xl font-extrabold text-[var(--fg)] sm:text-4xl">
+        Gerador de Legendas para Instagram com IA
+      </h1>
+      <p class="text-[var(--fg-muted)] leading-relaxed">
+        Descreva o tema do seu post. Nossa IA cria legendas únicas e criativas para você,
+        prontas para engajar. Use no feed, nos Reels, nos Stories e muito mais.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <AiToolForm
+        client:load
+        endpoint="/api/gerar-legenda"
+        inputLabel="Descreva o tema ou contexto do seu post"
+        inputPlaceholder="Ex: foto na praia ao pôr do sol com amigos, viagem para Fernando de Noronha..."
+        tones={tones}
+        outputLabel="Legendas geradas"
+        submitLabel="Gerar Legendas com IA"
+      />
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--border)] bg-[var(--card)] py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-4 text-2xl font-bold text-[var(--fg)]">Dicas para Legendas que Engajam</h2>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {tips.map(tip => (
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
+            <div class="mb-2 text-2xl">{tip.icon}</div>
+            <h3 class="mb-1 font-semibold text-[var(--fg)]">{tip.title}</h3>
+            <p class="text-sm text-[var(--fg-muted)]">{tip.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ArticleContent html={legendasContent} />
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-6 text-2xl font-bold text-[var(--fg)]">Perguntas Frequentes</h2>
+      <div class="flex flex-col gap-4">
+        {faqs.map(faq => (
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5">
+            <h3 class="mb-2 font-semibold text-[var(--fg)]">{faq.question}</h3>
+            <p class="text-sm text-[var(--fg-muted)] leading-relaxed">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ShareBar title="Legendas para Instagram: Crie com IA, Copie e Engaje Mais" client:load />
+  <RelatedTools exclude="/gerador-de-legendas" />
+</BaseLayout>

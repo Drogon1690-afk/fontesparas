@@ -1,0 +1,106 @@
+---
+// Ported from source src/app/gerador-de-apelidos/page.tsx: structure,
+// text and classes verbatim, except em dashes (title and hero paragraph),
+// replaced per the standing no-em-dash rule. The source built its FAQ
+// schema inline; here the shared faqJsonLd helper emits the identical
+// shape. BreadcrumbList added in the full SEO audit (3 Dec 2026): the
+// page renders a visible breadcrumb nav like every sibling tool page,
+// but was the only one missing the matching schema. JSON-LD: layout
+// graph + BreadcrumbList + FAQPage + SoftwareApplication = 4 blocks
+// (plan max 4).
+// Article content and FAQs come from src/content/apelidos.ts.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleContent from '../components/ArticleContent.astro';
+import { NicknameGenerator } from '../components/islands/NicknameGenerator';
+import { ShareBar } from '../components/islands/ShareBar';
+import RelatedTools from '../components/RelatedTools.astro';
+import apelidosContent, { faqs } from '../content/apelidos';
+import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd, softwareAppJsonLd } from '../lib/seo';
+
+const meta = buildPageMetadata({
+  title: 'Gerador de Apelidos: Crie Apelidos Criativos e Copie Grátis',
+  description:
+    'Crie apelidos criativos agora: digite um nome, escolha fofo, engraçado, estético ou gamer e copie grátis, sem cadastro, para amigos, jogos e WhatsApp.',
+  path: '/gerador-de-apelidos',
+});
+
+const tags = ['IA grátis', 'Vários estilos', 'Sem cadastro', 'Copie instantaneamente'];
+
+const tips = [
+  { icon: '🎨', title: 'Combine com a personalidade', desc: 'Escolha um estilo (fofo, engraçado, gamer) que combine com quem vai usar o apelido.' },
+  { icon: '🔤', title: 'Mantenha curto', desc: 'Apelidos curtos são mais fáceis de lembrar e de usar no dia a dia.' },
+  { icon: '💬', title: 'Teste antes de usar', desc: 'Fale o apelido em voz alta para ver se soa bem e é fácil de pronunciar.' },
+];
+---
+<BaseLayout {...meta}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd([
+    { name: 'Início', path: '/' },
+    { name: 'Gerador de Apelidos', path: '/gerador-de-apelidos' },
+  ]))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqs))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(softwareAppJsonLd({ name: 'Gerador de Apelidos', description: 'Gere apelidos criativos, fofos e engraçados para amigos, jogos e WhatsApp. Grátis.', url: 'https://fontesig.com/gerador-de-apelidos' }))} />
+
+  <section class="border-b border-[var(--border)] bg-[var(--card)] py-10">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <nav class="mb-4 flex items-center gap-2 text-sm text-[var(--fg-faint)]" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors">Início</a>
+        <span>/</span>
+        <span class="text-[var(--fg)]">Gerador de Apelidos</span>
+      </nav>
+      <h1 class="mb-3 text-3xl font-extrabold text-[var(--fg)] sm:text-4xl">
+        😄 Gerador de Apelidos
+      </h1>
+      <p class="text-[var(--fg-muted)] leading-relaxed max-w-2xl">
+        Crie apelidos únicos e criativos para qualquer nome. Escolha o estilo, fofo, engraçado,
+        estético, gamer ou romântico, e deixe a IA fazer a magia!
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        {tags.map(tag => (
+          <span class="rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 text-xs text-[var(--fg-faint)]">
+            ✓ {tag}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <NicknameGenerator client:load />
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--border)] bg-[var(--card)] py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-4 text-2xl font-bold text-[var(--fg)]">Como Criar um Bom Apelido?</h2>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {tips.map(tip => (
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-center">
+            <div class="mb-2 text-2xl">{tip.icon}</div>
+            <h3 class="mb-1 font-semibold text-[var(--fg)] text-sm">{tip.title}</h3>
+            <p class="text-xs text-[var(--fg-muted)]">{tip.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ArticleContent html={apelidosContent} />
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-6 text-2xl font-bold text-[var(--fg)]">Perguntas Frequentes</h2>
+      <div class="flex flex-col gap-4">
+        {faqs.map(faq => (
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-5">
+            <h3 class="mb-2 font-semibold text-[var(--fg)]">{faq.question}</h3>
+            <p class="text-sm text-[var(--fg-muted)] leading-relaxed">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ShareBar title="Gerador de Apelidos | Fontes IG" client:load />
+  <RelatedTools exclude="/gerador-de-apelidos" />
+</BaseLayout>

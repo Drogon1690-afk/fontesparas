@@ -1,0 +1,87 @@
+---
+// Página nova (Wave S, 3 Dec 2026): biblioteca de símbolos para nick
+// e bio. Library first (chips de copiar + caixa de combinação),
+// artigo de apoio de src/content/simbolos.ts com a seção de
+// significado dos corações. JSON-LD: graph do layout +
+// BreadcrumbList + FAQPage + SoftwareApplication = 4 blocos.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleContent from '../components/ArticleContent.astro';
+import { SymbolLibrary } from '../components/islands/SymbolLibrary';
+import { ShareBar } from '../components/islands/ShareBar';
+import RelatedTools from '../components/RelatedTools.astro';
+import simbolosContent, { faqs } from '../content/simbolos';
+import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd, softwareAppJsonLd } from '../lib/seo';
+
+const meta = buildPageMetadata({
+  title: 'Símbolos para Nick e Bio: Copie Corações, Estrelas e Mais',
+  description: 'Copie símbolos para nick e bio em um toque e monte sua moldura: corações, estrelas, setas, coroas e letras pequenas por categoria. Grátis, sem cadastro!',
+  path: '/simbolos-para-nick-e-bio',
+});
+---
+<BaseLayout {...meta}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd([
+    { name: 'Início', path: '/' },
+    { name: 'Símbolos para Nick e Bio', path: '/simbolos-para-nick-e-bio' },
+  ]))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqs))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(softwareAppJsonLd({ name: 'Símbolos para Nick e Bio', description: 'Biblioteca de símbolos Unicode para copiar e colar em nicks e bios, organizada por categoria. Grátis.', url: 'https://fontesig.com/simbolos-para-nick-e-bio' }))} />
+
+  <section class="hero-gradient border-b border-[var(--border)] py-6 sm:py-8">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <nav class="mb-4 flex items-center gap-2 text-sm text-[var(--fg-faint)]" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors">Início</a>
+        <span>/</span>
+        <span class="text-[var(--fg)]">Símbolos para Nick e Bio</span>
+      </nav>
+      <h1 class="mb-3 text-3xl font-extrabold text-[var(--fg)] sm:text-4xl">
+        ✦ Símbolos para Nick e Bio
+      </h1>
+      <p class="text-[var(--fg-muted)] leading-relaxed">
+        Toque em um símbolo para copiar: corações, estrelas, coroas e enfeites separados por categoria. Grátis e sem cadastro.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <SymbolLibrary client:load />
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--border)] bg-[var(--card)] py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-4 text-2xl font-bold text-[var(--fg)]">Use os Símbolos nas Suas Criações</h2>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <a href="/nicks-para-free-fire" class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 no-underline transition-colors hover:border-[var(--color-accent)]">
+          <div class="mb-2 text-2xl">🎮</div>
+          <h3 class="mb-1 font-semibold text-[var(--fg)]">Gere seu nick de Free Fire</h3>
+          <p class="text-sm text-[var(--fg-muted)]">Combine os símbolos com letras diferentes no gerador de nicks, com contador de caracteres.</p>
+        </a>
+        <a href="/" class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 no-underline transition-colors hover:border-[var(--color-accent)]">
+          <div class="mb-2 text-2xl">✍️</div>
+          <h3 class="mb-1 font-semibold text-[var(--fg)]">Estilize o texto inteiro</h3>
+          <p class="text-sm text-[var(--fg-muted)]">Converta nome e bio em letras diferentes no gerador de fontes para Instagram.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ArticleContent html={simbolosContent} />
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-6 text-2xl font-bold text-[var(--fg)]">Perguntas Frequentes</h2>
+      <div class="flex flex-col gap-4">
+        {faqs.map(faq => (
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5">
+            <h3 class="mb-2 font-semibold text-[var(--fg)]">{faq.question}</h3>
+            <p class="text-[15px] text-[var(--fg-muted)] leading-relaxed">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ShareBar title="Símbolos para Nick e Bio: Copie Corações, Estrelas e Mais" client:load />
+  <RelatedTools exclude="/simbolos-para-nick-e-bio" />
+</BaseLayout>

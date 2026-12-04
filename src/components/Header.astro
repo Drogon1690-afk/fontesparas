@@ -1,0 +1,128 @@
+---
+// Ported from source src/components/Header.tsx.
+// React state (mobile menu, "Mais" dropdown, active pathname) is replaced by
+// build-time active classes + a tiny vanilla script at the bottom.
+// ThemeToggle (source src/components/ThemeToggle.tsx + ThemeProvider.tsx)
+// cycles light -> dark -> system, persists to localStorage key
+// "meridian-theme" and toggles the .dark class: replicated in vanilla JS.
+import Logo from './Logo.astro';
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/gerador-de-bio-instagram', label: 'Bio IG' },
+  { href: '/gerador-de-legendas', label: 'Legendas' },
+  { href: '/gerador-de-nomes-instagram', label: 'Nomes' },
+  { href: '/gerador-de-apelidos', label: 'Apelidos' },
+  { href: '/emojis-para-copiar', label: 'Emojis' },
+  { href: '/gerador-de-hashtags', label: 'Hashtags' },
+];
+const moreLinks = [
+  { href: '/sobre', label: 'Sobre Nós' },
+  { href: '/contato', label: 'Contato' },
+  { href: '/politica-de-privacidade', label: 'Política de Privacidade' },
+  { href: '/termos-de-uso', label: 'Termos de Uso' },
+];
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const linkCls = (href: string) =>
+  `rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
+    pathname === href
+      ? 'bg-[var(--color-accent)] text-white'
+      : 'text-[var(--fg-muted)] hover:bg-[var(--card)] hover:text-[var(--fg)]'
+  }`;
+const mobileCls = (href: string) =>
+  `rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+    pathname === href
+      ? 'bg-[var(--color-accent)] text-white'
+      : 'text-[var(--fg-muted)] hover:bg-[var(--card)]'
+  }`;
+---
+<header class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+    <Logo compact />
+
+    <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Navegação principal">
+      {navLinks.map(link => <a href={link.href} class={linkCls(link.href)}>{link.label}</a>)}
+      <div class="relative">
+        <button type="button" id="more-btn" class="rounded-lg px-2.5 py-1.5 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--card)] hover:text-[var(--fg)]">Mais ▾</button>
+        <div id="more-menu" class="absolute right-0 top-full mt-1 hidden w-56 rounded-xl border border-[var(--border)] bg-[var(--card)] p-2 shadow-lg">
+          {moreLinks.map(link => (
+            <a href={link.href} class="block rounded-lg px-3 py-2 text-sm text-[var(--fg-muted)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--fg)]">{link.label}</a>
+          ))}
+        </div>
+      </div>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button type="button" id="theme-toggle" aria-label="Tema: Sistema. Clique para mudar." class="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--border)] text-[var(--fg-muted)] transition-colors hover:border-accent hover:text-accent">
+        <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="hidden">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button class="flex items-center justify-center rounded-lg p-2.5 text-[var(--fg-muted)] transition-colors hover:bg-[var(--card)] lg:hidden" id="menu-btn" aria-label="Abrir menu" aria-expanded="false">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-[var(--border)] bg-[var(--bg)] px-4 py-3 lg:hidden">
+    <nav class="flex flex-col gap-1">
+      {[...navLinks, ...moreLinks].map(link => <a href={link.href} class={mobileCls(link.href)}>{link.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    // Mobile menu
+    var menuBtn = document.getElementById('menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', function () {
+        var open = mobileMenu.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', String(open));
+        document.getElementById('menu-icon-open').classList.toggle('hidden', open);
+        document.getElementById('menu-icon-close').classList.toggle('hidden', !open);
+      });
+    }
+    // "Mais" dropdown (closes on blur, like the source)
+    var moreBtn = document.getElementById('more-btn');
+    var moreMenu = document.getElementById('more-menu');
+    if (moreBtn && moreMenu) {
+      moreBtn.addEventListener('click', function () { moreMenu.classList.toggle('hidden'); });
+      moreBtn.addEventListener('blur', function () { setTimeout(function () { moreMenu.classList.add('hidden'); }, 150); });
+    }
+    // Theme toggle: same cycle/storage as source ThemeProvider/ThemeToggle
+    var toggle = document.getElementById('theme-toggle');
+    function systemTheme() { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    function currentTheme() { return localStorage.getItem('meridian-theme') || 'system'; }
+    function resolved() { var t = currentTheme(); return t === 'system' ? systemTheme() : t; }
+    function paint() {
+      var r = resolved(), t = currentTheme();
+      document.getElementById('theme-icon-sun').classList.toggle('hidden', r === 'dark');
+      document.getElementById('theme-icon-moon').classList.toggle('hidden', r !== 'dark');
+      var label = t === 'system' ? 'Sistema (' + (r === 'dark' ? 'escuro' : 'claro') + ')' : t === 'dark' ? 'Modo escuro' : 'Modo claro';
+      toggle.setAttribute('aria-label', 'Tema: ' + label + '. Clique para mudar.');
+    }
+    if (toggle) {
+      paint();
+      toggle.addEventListener('click', function () {
+        var order = ['light', 'dark', 'system'];
+        var next = order[(order.indexOf(currentTheme()) + 1) % order.length];
+        localStorage.setItem('meridian-theme', next);
+        var r = next === 'system' ? systemTheme() : next;
+        document.documentElement.classList.toggle('dark', r === 'dark');
+        paint();
+      });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+        if (currentTheme() === 'system') { document.documentElement.classList.toggle('dark', systemTheme() === 'dark'); paint(); }
+      });
+    }
+  })();
+</script>

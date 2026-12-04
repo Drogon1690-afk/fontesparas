@@ -1,0 +1,86 @@
+---
+// Página nova (Wave S, 3 Dec 2026): ferramenta de espaço invisível.
+// Tool first (cartões de copiar + montador de bio), artigo de apoio de
+// src/content/espaco.ts com a tabela comparativa. JSON-LD: graph do
+// layout + BreadcrumbList + FAQPage + SoftwareApplication = 4 blocos.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleContent from '../components/ArticleContent.astro';
+import { EspacoInvisivel } from '../components/islands/EspacoInvisivel';
+import { ShareBar } from '../components/islands/ShareBar';
+import RelatedTools from '../components/RelatedTools.astro';
+import espacoContent, { faqs } from '../content/espaco';
+import { buildPageMetadata, breadcrumbJsonLd, faqJsonLd, softwareAppJsonLd } from '../lib/seo';
+
+const meta = buildPageMetadata({
+  title: 'Espaço Invisível: Copie e Cole na Bio, no Nick e no WhatsApp',
+  description: 'Copie o espaço invisível (U+2800) em um toque e use na bio do Instagram, no nick do Free Fire e no WhatsApp. Grátis, sem cadastro e sem baixar nada!',
+  path: '/espaco-invisivel',
+});
+---
+<BaseLayout {...meta}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd([
+    { name: 'Início', path: '/' },
+    { name: 'Espaço Invisível', path: '/espaco-invisivel' },
+  ]))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqs))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(softwareAppJsonLd({ name: 'Espaço Invisível para Copiar', description: 'Copie o caractere de espaço invisível U+2800 e variantes para bio do Instagram, nick do Free Fire e WhatsApp. Grátis.', url: 'https://fontesig.com/espaco-invisivel' }))} />
+
+  <section class="hero-gradient border-b border-[var(--border)] py-6 sm:py-8">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <nav class="mb-4 flex items-center gap-2 text-sm text-[var(--fg-faint)]" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors">Início</a>
+        <span>/</span>
+        <span class="text-[var(--fg)]">Espaço Invisível</span>
+      </nav>
+      <h1 class="mb-3 text-3xl font-extrabold text-[var(--fg)] sm:text-4xl">
+        👻 Espaço Invisível para Copiar e Colar
+      </h1>
+      <p class="text-[var(--fg-muted)] leading-relaxed">
+        Copie o caractere invisível certo para a sua bio, o seu nick e o WhatsApp em um toque. Grátis e sem cadastro.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <EspacoInvisivel client:load />
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--border)] bg-[var(--card)] py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-4 text-2xl font-bold text-[var(--fg)]">Complete a Sua Bio</h2>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <a href="/frases-para-bio-do-instagram" class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 no-underline transition-colors hover:border-[var(--color-accent)]">
+          <div class="mb-2 text-2xl">💬</div>
+          <h3 class="mb-1 font-semibold text-[var(--fg)]">Escolha a frase da bio</h3>
+          <p class="text-sm text-[var(--fg-muted)]">300+ frases prontas para copiar e montar a bio em linhas separadas.</p>
+        </a>
+        <a href="/" class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 no-underline transition-colors hover:border-[var(--color-accent)]">
+          <div class="mb-2 text-2xl">✍️</div>
+          <h3 class="mb-1 font-semibold text-[var(--fg)]">Estilize o texto da bio</h3>
+          <p class="text-sm text-[var(--fg-muted)]">Converta as palavras da bio em letras diferentes no gerador de fontes para Instagram.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ArticleContent html={espacoContent} />
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h2 class="mb-6 text-2xl font-bold text-[var(--fg)]">Perguntas Frequentes</h2>
+      <div class="flex flex-col gap-4">
+        {faqs.map(faq => (
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5">
+            <h3 class="mb-2 font-semibold text-[var(--fg)]">{faq.question}</h3>
+            <p class="text-[15px] text-[var(--fg-muted)] leading-relaxed">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ShareBar title="Espaço Invisível: Copie e Cole na Bio, no Nick e no WhatsApp" client:load />
+  <RelatedTools exclude="/espaco-invisivel" />
+</BaseLayout>

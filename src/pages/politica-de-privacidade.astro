@@ -1,0 +1,156 @@
+---
+// Página de confiança (Wave 3): portada de
+// src/app/politica-de-privacidade/page.tsx do fonte Next.js.
+// Ajustes de regra: o travessão da seção 1 virou estrutura em frases
+// curtas e o parágrafo longo da seção 1 foi dividido.
+// Correções factuais aprovadas (3 dez 2026): seção 2 (localStorage, sem
+// cookies próprios), seção 3 (Groq, 4 ferramentas de IA), lista de
+// ferramentas completa e nova seção 6 sobre a LGPD.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildPageMetadata, breadcrumbJsonLd, webPageJsonLd } from '../lib/seo';
+import { siteConfig } from '../lib/constants';
+
+const meta = buildPageMetadata({
+  title: `Política de Privacidade | ${siteConfig.name}`,
+  description: 'Política de privacidade do Fontes IG: como coletamos, usamos e protegemos os dados dos usuários.',
+  path: '/politica-de-privacidade',
+  // Decisão do shabi (3 dez 2026): páginas legais fora do índice,
+  // mas com links seguidos. Só /sobre e /contato ficam indexáveis.
+  robots: 'noindex, follow',
+});
+---
+<BaseLayout {...meta}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd([
+    { name: 'Início', path: '/' },
+    { name: 'Política de Privacidade', path: '/politica-de-privacidade' },
+  ]))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(webPageJsonLd({
+    type: 'WebPage',
+    name: meta.title,
+    description: meta.description,
+    path: '/politica-de-privacidade',
+  }))} />
+
+  <section class="border-b border-[var(--border)] bg-[var(--card)] py-10">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <nav class="mb-4 flex items-center gap-2 text-sm text-[var(--fg-faint)]" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors">Início</a>
+        <span>/</span>
+        <span class="text-[var(--fg)]">Política de Privacidade</span>
+      </nav>
+      <h1 class="mb-3 text-3xl font-extrabold text-[var(--fg)] sm:text-4xl">Política de Privacidade</h1>
+      <p class="text-sm text-[var(--fg-faint)]">Última atualização: dezembro de 2026</p>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 text-[var(--fg-muted)] leading-relaxed space-y-5">
+      <p>
+        Esta Política de Privacidade descreve como o <strong class="text-[var(--fg)]">{siteConfig.name}</strong>{' '}
+        ({siteConfig.url}) coleta, usa e protege as informações dos visitantes do site.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">1. Dados que coletamos</h2>
+      <p>
+        Nossas ferramentas de conversão funcionam inteiramente no seu navegador.
+        Já as ferramentas com IA enviam o texto digitado, de forma anônima, para gerar a resposta.
+      </p>
+      <p>
+        Entre elas estão o Gerador de Fontes, o Gerador de Bio, o Gerador de Legendas, o Gerador de Nomes,
+        o Gerador de Apelidos, os Emojis para Copiar e o Gerador de Hashtags.
+      </p>
+      <p>
+        A lista inclui ainda as Frases para Bio, o Espaço Invisível, os Nicks para Free Fire
+        e os Símbolos para Nick e Bio.
+      </p>
+      <p>
+        Não exigimos cadastro, login ou informações pessoais para usar qualquer ferramenta do site.
+      </p>
+      <p>
+        Podemos coletar dados anônimos de navegação por meio de ferramentas de analytics.
+        Entram aí páginas visitadas, tipo de dispositivo e localização aproximada.
+        O objetivo é melhorar a experiência do usuário.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">2. Cookies</h2>
+      <p>
+        A preferência de tema (claro ou escuro) fica salva no armazenamento local do seu navegador,
+        o localStorage. Ela não é um cookie.
+      </p>
+      <p>
+        O {siteConfig.name} não cria cookies próprios.
+        Cookies de estatística só aparecem se a ferramenta de analytics, o Google Analytics, estiver ativa no site.
+      </p>
+      <p>
+        Você pode desativar os cookies nas configurações do seu navegador a qualquer momento.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">3. Ferramentas de IA</h2>
+      <p>
+        Quatro ferramentas usam inteligência artificial: o Gerador de Bio, o Gerador de Legendas,
+        o Gerador de Nomes e o Gerador de Apelidos.
+      </p>
+      <p>
+        Quando você usa uma delas, o texto digitado é enviado à Groq, uma empresa de IA de fora do Brasil.
+        É a Groq que processa o texto e gera a resposta.
+      </p>
+      <p>
+        O {siteConfig.name} não guarda esse texto nem liga o conteúdo à sua identidade.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">4. Compartilhamento de dados</h2>
+      <p>
+        Não vendemos nem compartilhamos dados pessoais com terceiros para fins de marketing.
+      </p>
+      <p>
+        Podemos utilizar serviços de terceiros, como provedores de hospedagem e analytics.
+        Esses serviços possuem suas próprias políticas de privacidade.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">5. Seus direitos</h2>
+      <p>
+        Você pode entrar em contato conosco a qualquer momento pela nossa{' '}
+        <a href="/contato" class="text-[var(--color-accent)] hover:underline">página de contato</a>{' '}
+        para esclarecer dúvidas sobre esta política.
+        Você também pode solicitar informações sobre dados eventualmente coletados.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">6. LGPD e os seus direitos</h2>
+      <p>
+        A Lei Geral de Proteção de Dados, a LGPD (Lei nº 13.709/2018), protege os dados pessoais
+        de quem está no Brasil. O {siteConfig.name} segue essa lei.
+      </p>
+      <p>
+        O site quase não coleta dados pessoais: não há contas, cadastro nem login.
+        Mesmo assim, a LGPD garante direitos a você.
+      </p>
+      <p>
+        Você pode pedir para confirmar se há dados seus, acessar, corrigir e excluir esses dados.
+        Também pode pedir a portabilidade e revogar um consentimento dado antes.
+      </p>
+      <p>
+        Quem responde pelo site é o {siteConfig.name}, o controlador dos dados.
+        Para exercer os seus direitos, escreva para{' '}
+        <a href="mailto:contato@fontesig.com" class="text-[var(--color-accent)] hover:underline">contato@fontesig.com</a>.
+      </p>
+      <p>
+        Lembrete: nas ferramentas com IA, o texto vai para a Groq, fora do Brasil.
+        Essa transferência internacional é a explicada na seção 3, acima.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">7. Alterações nesta política</h2>
+      <p>
+        Esta política pode ser atualizada periodicamente.
+        Recomendamos revisitar esta página de tempos em tempos para se manter informado sobre eventuais mudanças.
+      </p>
+
+      <p class="mt-6 text-sm">
+        Consulte também nossos{' '}
+        <a href="/termos-de-uso" class="text-[var(--color-accent)] hover:underline">Termos de Uso</a>{' '}
+        e a página{' '}
+        <a href="/sobre" class="text-[var(--color-accent)] hover:underline">Sobre Nós</a>{' '}
+        para conhecer melhor a plataforma.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

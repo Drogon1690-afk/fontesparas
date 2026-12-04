@@ -1,0 +1,133 @@
+---
+// Página de confiança (Wave 3): portada de src/app/termos-de-uso/page.tsx
+// do fonte Next.js. Ajustes de regra: parágrafo longo da seção 1 dividido
+// e o travessão da seção 3 virou ponto final.
+// Acréscimos aprovados (3 dez 2026): lista de ferramentas completa,
+// nova seção 5 (sem ligação com Meta e Garena) e frase de serviço
+// "como está" na seção de disponibilidade.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildPageMetadata, breadcrumbJsonLd, webPageJsonLd } from '../lib/seo';
+import { siteConfig } from '../lib/constants';
+
+const meta = buildPageMetadata({
+  title: `Termos de Uso | ${siteConfig.name}`,
+  description: 'Termos e condições de uso do Fontes IG. Leia antes de utilizar nossas ferramentas gratuitas.',
+  path: '/termos-de-uso',
+  // Decisão do shabi (3 dez 2026): páginas legais fora do índice,
+  // mas com links seguidos. Só /sobre e /contato ficam indexáveis.
+  robots: 'noindex, follow',
+});
+---
+<BaseLayout {...meta}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd([
+    { name: 'Início', path: '/' },
+    { name: 'Termos de Uso', path: '/termos-de-uso' },
+  ]))} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(webPageJsonLd({
+    type: 'WebPage',
+    name: meta.title,
+    description: meta.description,
+    path: '/termos-de-uso',
+  }))} />
+
+  <section class="border-b border-[var(--border)] bg-[var(--card)] py-10">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <nav class="mb-4 flex items-center gap-2 text-sm text-[var(--fg-faint)]" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors">Início</a>
+        <span>/</span>
+        <span class="text-[var(--fg)]">Termos de Uso</span>
+      </nav>
+      <h1 class="mb-3 text-3xl font-extrabold text-[var(--fg)] sm:text-4xl">Termos de Uso</h1>
+      <p class="text-sm text-[var(--fg-faint)]">Última atualização: dezembro de 2026</p>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 text-[var(--fg-muted)] leading-relaxed space-y-5">
+      <p>
+        Ao acessar e usar o <strong class="text-[var(--fg)]">{siteConfig.name}</strong> ({siteConfig.url}),
+        você concorda com os termos e condições descritos abaixo.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">1. Uso do serviço</h2>
+      <p>
+        O {siteConfig.name} oferece ferramentas gratuitas para criação de conteúdo para o Instagram.
+        O uso é livre, gratuito e não exige cadastro.
+      </p>
+      <p>
+        Entre as ferramentas estão o <a href="/" class="text-[var(--color-accent)] hover:underline">Gerador de Fontes</a>,
+        o <a href="/gerador-de-bio-instagram" class="text-[var(--color-accent)] hover:underline">Gerador de Bio</a>,
+        o <a href="/gerador-de-legendas" class="text-[var(--color-accent)] hover:underline">Gerador de Legendas</a>,
+        o <a href="/gerador-de-nomes-instagram" class="text-[var(--color-accent)] hover:underline">Gerador de Nomes</a>,
+        o <a href="/gerador-de-apelidos" class="text-[var(--color-accent)] hover:underline">Gerador de Apelidos</a>,
+        os <a href="/emojis-para-copiar" class="text-[var(--color-accent)] hover:underline">Emojis para Copiar</a> e
+        o <a href="/gerador-de-hashtags" class="text-[var(--color-accent)] hover:underline">Gerador de Hashtags</a>.
+      </p>
+      <p>
+        Também fazem parte as <a href="/frases-para-bio-do-instagram" class="text-[var(--color-accent)] hover:underline">Frases para Bio</a>,
+        o <a href="/espaco-invisivel" class="text-[var(--color-accent)] hover:underline">Espaço Invisível</a>,
+        os <a href="/nicks-para-free-fire" class="text-[var(--color-accent)] hover:underline">Nicks para Free Fire</a> e
+        os <a href="/simbolos-para-nick-e-bio" class="text-[var(--color-accent)] hover:underline">Símbolos para Nick e Bio</a>.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">2. Responsabilidade do usuário</h2>
+      <p>
+        Você é responsável pelo conteúdo gerado e publicado usando nossas ferramentas.
+        O {siteConfig.name} não se responsabiliza pelo uso indevido do conteúdo gerado.
+      </p>
+      <p>
+        Isso vale para textos, nomes, bios ou hashtags que violem as diretrizes de qualquer rede social.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">3. Conteúdo gerado por IA</h2>
+      <p>
+        Algumas ferramentas utilizam inteligência artificial para gerar sugestões de texto.
+        Esse conteúdo é gerado automaticamente e pode não ser sempre preciso ou adequado a todos os contextos.
+      </p>
+      <p>
+        Por isso, recomendamos revisar o conteúdo antes de publicá-lo.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">4. Propriedade intelectual</h2>
+      <p>
+        O design, o código-fonte e a identidade visual do {siteConfig.name} são de propriedade da plataforma.
+        O conteúdo gerado pelas ferramentas (fontes, bios, legendas, etc.) é de uso livre pelo usuário.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">5. Sem ligação com outras marcas</h2>
+      <p>
+        O {siteConfig.name} não tem nenhuma ligação com o Instagram nem com a Meta.
+        Também não tem ligação com a Garena nem com o Free Fire.
+      </p>
+      <p>
+        Esses nomes e marcas pertencem aos seus donos.
+        O site é uma ferramenta independente.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">6. Disponibilidade do serviço</h2>
+      <p>
+        Nos esforçamos para manter o site disponível 24 horas por dia, mas não garantimos disponibilidade
+        ininterrupta. Manutenções e atualizações podem causar indisponibilidade temporária.
+      </p>
+      <p>
+        O serviço é oferecido como está, sem garantia de que fique no ar sem pausas ou falhas.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">7. Alterações nos termos</h2>
+      <p>
+        Estes termos podem ser atualizados a qualquer momento.
+        O uso contínuo do site após alterações representa a aceitação dos novos termos.
+      </p>
+
+      <h2 class="text-xl font-bold text-[var(--fg)]">8. Contato</h2>
+      <p>
+        Dúvidas sobre estes termos podem ser enviadas pela nossa{' '}
+        <a href="/contato" class="text-[var(--color-accent)] hover:underline">página de contato</a>.
+        Consulte também nossa{' '}
+        <a href="/politica-de-privacidade" class="text-[var(--color-accent)] hover:underline">Política de Privacidade</a>{' '}
+        e a página{' '}
+        <a href="/sobre" class="text-[var(--color-accent)] hover:underline">Sobre Nós</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

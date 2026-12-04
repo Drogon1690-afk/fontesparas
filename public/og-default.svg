@@ -1,8 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#faf8f5"/>
-  <rect x="0" y="0" width="1200" height="8" fill="#e94560"/>
-  <text x="80" y="280" font-family="Georgia, serif" font-size="72" font-weight="600" fill="#1a1a2e">Meridian</text>
-  <text x="80" y="340" font-family="system-ui, sans-serif" font-size="28" fill="#3d3d56">Ideas at the edge of craft and code</text>
-  <line x1="80" y1="400" x2="400" y2="400" stroke="#d4cfc6" stroke-width="2"/>
-  <text x="80" y="450" font-family="system-ui, sans-serif" font-size="20" fill="#6b6b80">meridian.blog</text>
+  <!-- Fontes IG social share image (1200x630).
+       Source for public/og-default.png: regenerate with
+       `node scripts/generate-og.mjs`. Do not hand-edit the PNG. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ec4899"/>
+      <stop offset="1" stop-color="#d946ef"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1080" cy="70" r="190" fill="#ffffff" opacity="0.10"/>
+  <circle cx="90" cy="590" r="150" fill="#ffffff" opacity="0.08"/>
+  <circle cx="1130" cy="540" r="70" fill="#ffffff" opacity="0.10"/>
+
+  <text x="90" y="150" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold" letter-spacing="6" fill="#ffffff" opacity="0.92">FONTES PARA INSTAGRAM</text>
+
+  <text x="86" y="290" font-family="DejaVu Sans, sans-serif" font-size="128" font-weight="bold" fill="#ffffff">Fontes IG</text>
+
+  <text x="90" y="385" font-family="Noto Sans Math, DejaVu Sans, sans-serif" font-size="62" fill="#ffffff">𝓵𝓮𝓽𝓻𝓪𝓼 𝓫𝓸𝓷𝓲𝓽𝓪𝓼</text>
+  <text x="90" y="460" font-family="Noto Sans Math, DejaVu Sans, sans-serif" font-size="46" fill="#ffffff" opacity="0.95">𝗰𝗼𝗽𝗶𝗲 𝗲 𝗰𝗼𝗹𝗲 · 𝘤𝘶𝘳𝘴𝘪𝘷𝘢𝘴 · 𝔤𝔬́𝔱𝔦𝔠𝔞𝔰</text>
+
+  <rect x="90" y="500" rx="26" width="520" height="54" fill="#ffffff"/>
+  <text x="116" y="537" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#c2187a">Copie e cole +900 letras grátis</text>
+
+  <text x="1110" y="600" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#ffffff" opacity="0.9">fontesig.com</text>
 </svg>
